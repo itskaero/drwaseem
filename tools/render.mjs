@@ -130,7 +130,7 @@ export function renderHomeBody({ chapters, clinic, emergency, homeCare }) {
 <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
 <img class="hero-photo" src="/assets/img/dr-waseem.webp" alt="${esc(waseem.name.en)}" width="600" height="1062" fetchpriority="high" decoding="async">
 <div class="glass hero-visit">
-<p class="glass-k"><span>${bi({ ur: 'اگلا کلینک', en: 'Next clinic' })}</span><span class="live">${bi({ ur: 'ہفتہ اور اتوار', en: 'Sat & Sun' })}</span></p>
+<p class="glass-k"><span>${bi({ ur: 'کلینک کے دن', en: 'Visiting days' })}</span><span class="live">${bi({ ur: 'ہفتہ اور اتوار', en: 'Sat & Sun' })}</span></p>
 <p id="next-clinic" class="next-clinic" aria-live="polite"></p>
 <a class="pill" href="#book">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}<i aria-hidden="true">←</i></a>
 </div>
