@@ -2,13 +2,18 @@
 // in the HTML, so draft medical text never flashes before settings load.
 export const SETTINGS_URL = '/data/settings.json';
 
-export async function loadSettings(fetchFn = fetch) {
+export async function loadSettings(fetchFn = fetch, timeoutMs = 4000) {
+  const ctrl = new AbortController();
+  let timer;
+  const stalled = new Promise((_, reject) => { timer = setTimeout(() => { ctrl.abort(); reject(new Error('timeout')); }, timeoutMs); });
   try {
-    const res = await fetchFn(SETTINGS_URL, { cache: 'no-cache' });
+    const res = await Promise.race([fetchFn(SETTINGS_URL, { cache: 'no-cache', signal: ctrl.signal }), stalled]);
     if (!res.ok) return null;
-    return await res.json();
+    return await Promise.race([res.json(), stalled]);
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

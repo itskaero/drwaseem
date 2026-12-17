@@ -18,6 +18,7 @@ async function open(settings, { hash = '#book', book } = {}) {
     requests.push(route.request().postDataJSON());
     if (book === 'abort') return route.abort();
     await new Promise((r) => setTimeout(r, 150));
+    if (book && typeof book === 'object') return route.fulfill({ status: book.status, contentType: 'application/json', body: JSON.stringify(book.body) });
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, n: 7, date: requests.at(-1).date, existing: false }) });
   });
   await p.goto(`${srv.base}/${hash}`);
@@ -120,4 +121,33 @@ test('the booking form does not stretch the page sideways (RTL)', async () => {
   const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, x: scrollX }));
   assert.ok(m.sw <= m.cw, `scrollWidth ${m.sw} > clientWidth ${m.cw}`);
   assert.equal(m.x, 0);
+});
+
+for (const [label, status, body] of [['a full day', 409, { ok: false, error: 'full' }], ['a rate limit', 429, { ok: false, error: 'rate' }], ['a stale day', 400, { ok: false, error: 'date' }]]) {
+  test(`${label} still offers WhatsApp and call (never a dead end)`, async () => {
+    const { p } = await open(undefined, { book: { status, body } });
+    await fill(p);
+    await p.click('#booking-app [type="submit"]');
+    await p.waitForSelector('#booking-app .b-msg a[href^="https://wa.me/923163368734?text="]');
+    assert.equal(await shown(p, '#booking-app .b-msg a[href^="tel:"]'), true);
+  });
+}
+
+test('an autofilled honeypot does not silently do nothing', async () => {
+  const { p, requests } = await open(undefined);
+  await fill(p);
+  await p.evaluate(() => { document.querySelector('#booking-app [name="website"]').value = 'x'; });
+  await p.click('#booking-app [type="submit"]');
+  await p.waitForSelector('#booking-app .b-msg a[href^="https://wa.me/923163368734?text="]');
+  assert.equal(requests.length, 0);
+});
+
+test('a phone already booked that day says so and offers WhatsApp for another family member', async () => {
+  const { p } = await open(undefined, { book: { status: 200, body: { ok: true, n: 3, date: '2026-12-19', existing: true } } });
+  await fill(p);
+  await p.click('#booking-app [type="submit"]');
+  await p.waitForSelector('#booking-app .b-done');
+  assert.match(await p.textContent('#booking-app .b-done'), /پہلے سے/);
+  assert.equal(await shown(p, '#booking-app .b-done a[href^="https://wa.me/923163368734?text="]'), true);
+  assert.equal(await p.locator('#booking-app a[href^="https://wa.me/?text="]').count(), 0, 'no self-share of a name that may not match the stored booking');
 });

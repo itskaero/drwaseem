@@ -95,3 +95,33 @@ test('drawings animate when motion is allowed', async () => {
   await p.waitForFunction(() => document.querySelector('.art-frame.play'));
   assert.ok(await p.evaluate(() => document.getAnimations().length) > 0);
 });
+
+test('if main.js never loads, story content and posted emergencies still appear', async () => {
+  const p = await page();
+  await p.route('**/assets/js/main.js', (r) => r.abort());
+  await p.goto(`${srv.base}/amraz/stroke.html`);
+  await p.waitForTimeout(4600);
+  assert.equal(await p.evaluate(() => getComputedStyle(document.getElementById('signs')).opacity), '1');
+  assert.equal(await visible(p, '[data-emergency="stroke"]'), true);
+});
+
+test('without JavaScript a posted emergency is shown and a draft is not', async () => {
+  const p = await page({ javaScriptEnabled: false });
+  await p.goto(`${srv.base}/amraz/stroke.html`);
+  assert.equal(await visible(p, '[data-emergency="stroke"]'), true);
+  await p.goto(`${srv.base}/amraz/restless-legs.html`);
+  assert.equal(await visible(p, '[data-emergency="restless-legs"]'), false);
+});
+
+test('every visible button is at least 56px tall (elderly thumbs)', async () => {
+  const p = await page();
+  for (const path of ['/', '/amraz/stroke.html']) {
+    await p.goto(`${srv.base}${path}`);
+    await p.waitForFunction(() => document.documentElement.dataset.settings);
+    const small = await p.evaluate(() => [...document.querySelectorAll('.btn, .close, .bb')]
+      .filter((el) => el.offsetParent !== null)
+      .map((el) => [el.className, Math.round(el.getBoundingClientRect().height)])
+      .filter(([, h]) => h < 56));
+    assert.deepEqual(small, [], path);
+  }
+});

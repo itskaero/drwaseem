@@ -65,7 +65,7 @@ html.en .btn { font-weight: 600; }
 .btn-teal { background: var(--teal-ink); color: #fff; }
 .btn-red { background: var(--red); color: #fff; }
 .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
-.btn-sm { min-height: 46px; padding: 2px 18px; }
+.btn-sm { min-height: 56px; padding: 2px 18px; }
 .btn svg { width: 22px; height: 22px; flex: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 
@@ -174,7 +174,7 @@ html.en .pager b { font-weight: 600; }
 @media (max-width: 700px) { .sheet { margin: auto 0 0; max-width: 100%; border-radius: 26px 26px 0 0; } }
 .sheet-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--red); color: #fff; padding: 10px 18px; }
 .sheet-head h2 { font-size: 26px; }
-.close { min-width: 52px; min-height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 32px; line-height: 1; cursor: pointer; }
+.close { min-width: 56px; min-height: 56px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 32px; line-height: 1; cursor: pointer; }
 .sheet-lead { background: var(--red-bg); color: var(--red-ink); padding: 12px 18px; }
 .sheet-block { padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .sheet-block ul { display: grid; gap: 6px; margin-top: 8px; }
@@ -251,7 +251,7 @@ html.en .pager b { font-weight: 600; }
 .hero-visit .next-clinic { margin: 4px 0 10px; font-size: 20px; line-height: 1.8; color: var(--navy); min-height: 3.6em; }
 html.en .hero-visit .next-clinic { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .next-clinic.open { color: var(--green) !important; }
-.pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 4px 16px 4px 5px; border-radius: 99px; background: #eaf4fa; text-decoration: none; font-size: 19px; }
+.pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 4px 16px 4px 5px; border-radius: 99px; background: #eaf4fa; text-decoration: none; font-size: 19px; }
 html:not(.en) .pill { padding: 4px 5px 4px 16px; }
 .pill i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-family: system-ui, sans-serif; }
 html.en .pill i { transform: scaleX(-1); }

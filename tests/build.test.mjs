@@ -37,7 +37,10 @@ test('build writes 11 chapter pages', () => {
 test('each chapter page has ordered scenes and hidden emergency', () => {
   for (const c of chapters) {
     const h = read(`amraz/${c.slug}.html`);
-    assert.match(h, new RegExp(`<section[^>]*data-emergency="${c.slug}"[^>]*data-source="${c.emergency.source}"[^>]*hidden`), c.slug);
+    const tag = h.match(new RegExp(`<section[^>]*data-emergency="${c.slug}"[^>]*data-source="${c.emergency.source}"[^>]*>`))?.[0];
+    assert.ok(tag, c.slug);
+    // posted emergency guidance must show even if scripts fail; drafts stay hidden until the owner turns them on
+    assert.equal(/\shidden/.test(tag), c.emergency.source !== 'post', `${c.slug} hidden only when draft`);
     const [n, s, e, k] = ['id="notice"', 'id="signs"', 'data-emergency=', 'id="clinic-cta"'].map((x) => h.indexOf(x));
     assert.ok(n > 0 && n < s && s < e && e < k, `${c.slug} scene order`);
     if (c.myth) assert.ok(h.indexOf('id="myth"') > s && h.indexOf('id="myth"') < e, `${c.slug} myth position`);

@@ -111,3 +111,13 @@ test('GET /list needs the password', async () => {
   assert.equal(body.days[0].entries[1].name, 'دوسرا');
   assert.deepEqual(body.days[1].entries, []);
 });
+
+test('GET /list is rate limited before the password check', async () => {
+  const { env, deps } = setup({ limitOk: false });
+  const keys = [];
+  env.BOOK_LIMITER = { limit: async ({ key }) => { keys.push(key); return { success: false }; } };
+  const req = new Request('https://api.drwaseem.online/list', { headers: { origin: ORIGIN, authorization: 'Bearer secret-pw', 'cf-connecting-ip': '1.2.3.4' } });
+  const r = await handle(req, env, deps);
+  assert.equal(r.status, 429);
+  assert.deepEqual(keys, ['list:1.2.3.4']);
+});

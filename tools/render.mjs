@@ -78,7 +78,7 @@ export function renderChapterBody(c, { prev, next, clinic, index = 1, total = 1 
 </section>
 <section id="signs" class="scene rv"><h2>${bi(c.signsTitle ?? SIGNS_TITLE)}</h2>${list(c.signs, 'signs')}${c.signsNote ? `<p class="note">${bi(c.signsNote)}</p>` : ''}</section>
 ${myth}
-<section class="scene danger" data-emergency="${esc(c.slug)}" data-source="${esc(c.emergency.source)}" hidden>
+<section class="scene danger" data-emergency="${esc(c.slug)}" data-source="${esc(c.emergency.source)}"${c.emergency.source === 'post' ? '' : ' hidden'}>
 <h2>${bi({ ur: 'فوراً ہسپتال کب جائیں', en: 'When to go to hospital now' })}</h2><p>${bi(c.emergency.intro)}</p>${list(c.emergency.items, 'danger-list')}
 <button type="button" class="btn btn-red" data-open-emergency>${bi({ ur: 'ایمرجنسی میں کیا کریں', en: 'What to do in an emergency' })}</button>
 </section>

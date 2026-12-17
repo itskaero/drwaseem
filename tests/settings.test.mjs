@@ -64,3 +64,10 @@ test('applySettings toggles hidden', () => {
   assert.equal(els.h[0].hidden, false);
   assert.equal(els.e[0].hidden, true);
 });
+
+test('loadSettings gives up on a stalled connection', { timeout: 2000 }, async () => {
+  const hang = (url, init) => new Promise((_, reject) => init?.signal?.addEventListener('abort', () => reject(new Error('aborted'))));
+  const t = Date.now();
+  assert.equal(await loadSettings(hang, 50), null);
+  assert.ok(Date.now() - t < 1000);
+});

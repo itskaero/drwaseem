@@ -97,6 +97,7 @@ function initCopy() {
 }
 
 async function start() {
+  html.dataset.ready = '1'; // tells the head failsafe that scripts run, so reveal-on-scroll may hide content
   initLang();
   initMotion();
   initEmergency();

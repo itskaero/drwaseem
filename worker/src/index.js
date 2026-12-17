@@ -71,6 +71,12 @@ export async function handle(request, env, deps = { fetchFn: fetch, now: () => n
   }
 
   if (url.pathname === '/list' && request.method === 'GET') {
+    // Limit before the password check, so the password can't be guessed by brute force.
+    if (env.BOOK_LIMITER) {
+      const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+      const { success } = await env.BOOK_LIMITER.limit({ key: `list:${ip}` });
+      if (!success) return json(429, { ok: false, error: 'rate' }, c ?? {});
+    }
     const auth = request.headers.get('authorization') || '';
     const pw = auth.startsWith('Bearer ') ? auth.slice(7) : '';
     if (!pw || !env.DOCTOR_PASSWORD || !(await sameSecret(pw, env.DOCTOR_PASSWORD))) return json(401, { ok: false, error: 'auth' }, c ?? {});

@@ -37,6 +37,8 @@ const MSG = {
   rate: ['براہِ کرم ایک منٹ رک کر دوبارہ کوشش کریں۔', 'Please wait a minute and try again.'],
   gone: ['یہ دن اب دستیاب نہیں۔ کوئی اور دن چنیں۔', 'That day is no longer available. Please choose another.'],
   down: ['ابھی وقت درج نہیں ہو سکا۔ واٹس ایپ یا فون پر وقت لیں:', 'We could not save the booking just now. Book on WhatsApp or by phone:'],
+  orAsk: ['یا واٹس ایپ یا فون پر وقت لیں:', 'Or book on WhatsApp or by phone:'],
+  family: ['گھر کے کسی اور فرد کا وقت لینا ہو تو واٹس ایپ یا فون کریں:', 'To book another family member, WhatsApp or call:'],
 };
 
 const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ur');
@@ -47,14 +49,15 @@ function problemsFromPage() {
   return data.map((p) => ({ ...p, svg: icons?.querySelector(`[data-icon="${p.icon}"]`)?.outerHTML ?? '' }));
 }
 
-function formHtml(days, problems, clinic) {
-  const day = (d) => `<label class="b-day${d.closed ? ' is-closed' : ''}"><input type="radio" name="date" value="${d.date}"${d.closed ? ' disabled' : ''}>
+const dayHtml = (d) => `<label class="b-day${d.closed ? ' is-closed' : ''}"><input type="radio" name="date" value="${d.date}"${d.closed ? ' disabled' : ''}>
 <b>${bi(formatDay(d.date, 'ur'), formatDay(d.date, 'en'))}</b>
 <small>${d.closed ? bi(d.closed.ur, d.closed.en) : bi(`${formatTime(d.open, 'ur')} سے ${formatTime(d.close, 'ur')} تک`, `${formatTime(d.open, 'en')} – ${formatTime(d.close, 'en')}`)}</small></label>`;
+
+function formHtml(days, problems) {
   const prob = (p) => `<label class="b-prob"><input type="radio" name="problem" value="${p.slug}">${p.svg}<span>${bi(p.title.ur, p.title.en)}</span></label>`;
   return `<form class="b-form" novalidate>
 <fieldset class="b-step"><legend><i class="n">1</i>${bi('کس دن آئیں گے؟', 'Which day will you come?')}</legend>
-<div class="b-days">${days.map(day).join('')}</div><p class="b-err" data-err="date"></p></fieldset>
+<div class="b-days">${days.map(dayHtml).join('')}</div><p class="b-err" data-err="date"></p></fieldset>
 <fieldset class="b-step"><legend><i class="n">2</i>${bi('کیا تکلیف ہے؟', 'What is the problem?')}</legend>
 <div class="b-probs">${problems.map(prob).join('')}</div><p class="b-err" data-err="problem"></p>
 <div class="b-now" hidden><p class="b-now-q">${bi('کیا یہ ابھی ہو رہا ہے؟', 'Is this happening right now?')}</p>
@@ -71,6 +74,7 @@ function formHtml(days, problems, clinic) {
 }
 
 function doneHtml(r, value, day, clinic) {
+  if (r.existing) return existingHtml(r, value, day, clinic);
   const when = { ur: `${formatDay(r.date, 'ur')}، ${formatTime(day.open, 'ur')} سے ${formatTime(day.close, 'ur')} تک`, en: `${formatDay(r.date, 'en')}, ${formatTime(day.open, 'en')} – ${formatTime(day.close, 'en')}` };
   const self = encodeURIComponent(lang() === 'en'
     ? `Clinic visit: ${when.en}\n${clinic.address.en}\nName: ${value.name}`
@@ -88,8 +92,23 @@ function doneHtml(r, value, day, clinic) {
 </div>`;
 }
 
-function fallbackHtml(value, clinic) {
-  return `<p>${bi(...MSG.down)}</p><div class="actions">
+const whenPair = (date, day) => ({ ur: `${formatDay(date, 'ur')}، ${formatTime(day.open, 'ur')} سے ${formatTime(day.close, 'ur')} تک`, en: `${formatDay(date, 'en')}, ${formatTime(day.open, 'en')} – ${formatTime(day.close, 'en')}` });
+
+// The Worker keeps one booking per phone per day. Say so plainly, and don't echo a name that may
+// belong to someone else in the family; offer WhatsApp or a call to add another person.
+function existingHtml(r, value, day, clinic) {
+  const when = whenPair(r.date, day);
+  return `<div class="b-done">
+<h3>${bi('اس فون نمبر پر اس دن کا وقت پہلے سے لکھا ہوا ہے', 'This phone number already has a booking on this day')}</h3>
+<p class="b-when">${bi(when.ur, when.en)}</p>
+<p>${bi(clinic.address.ur, clinic.address.en)}</p>
+<div class="b-q" data-queue="on" hidden><p class="b-n"><small>${bi('اس بکنگ کا نمبر', 'Number of that booking')}</small><b class="n">${esc(r.n)}</b></p></div>
+<div class="b-msg">${fallbackHtml(value, clinic, MSG.family)}</div>
+</div>`;
+}
+
+function fallbackHtml(value, clinic, lead = MSG.down) {
+  return `<p>${bi(...lead)}</p><div class="actions">
 <a class="btn btn-teal" href="${waLink(value, lang())}">${bi('واٹس ایپ پر وقت لیں', 'Book on WhatsApp')}</a>
 <a class="btn btn-primary" href="tel:${esc(clinic.phone)}">${bi('فون کریں', 'Call')} <span class="n">${esc(clinic.phoneDisplay)}</span></a></div>`;
 }
@@ -103,12 +122,11 @@ async function start(app) {
   const clinic = JSON.parse(app.dataset.clinic || '{}');
   const problems = problemsFromPage();
   const settings = (await loadSettings()) ?? {};
-  const now = new Date();
-  const days = upcomingClinicDays(now, settings);
+  let days = upcomingClinicDays(new Date(), settings);
   let pending = false;
 
   const render = () => {
-    app.innerHTML = formHtml(days, problems, clinic);
+    app.innerHTML = formHtml(days, problems);
     const form = app.querySelector('form');
     const details = form.querySelector('.b-details');
     const nowBox = form.querySelector('.b-now');
@@ -149,11 +167,11 @@ async function start(app) {
       e.preventDefault();
       if (pending) return;
       const fd = Object.fromEntries(new FormData(form));
-      const checked = validateBooking({ ...fd, lang: lang() }, bookableDates(now, settings));
+      const checked = validateBooking({ ...fd, lang: lang() }, bookableDates(new Date(), settings));
       for (const f of ['date', 'problem', 'name', 'phone']) err(f);
       msg.innerHTML = '';
       if (!checked.ok) {
-        if (checked.error === 'spam') return;
+        if (checked.error === 'spam') { msg.innerHTML = fallbackHtml({ ...fd, lang: lang() }, clinic); return; }
         err(checked.error, MSG[checked.error]);
         form.querySelector(`[data-err="${checked.error}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
@@ -174,8 +192,19 @@ async function start(app) {
         app.scrollIntoView({ block: 'start', behavior: 'smooth' });
         return;
       }
-      if (r.error === 'full' || r.error === 'date') { err('date', r.error === 'full' ? MSG.full : MSG.gone); form.querySelector('.b-days').scrollIntoView({ block: 'center' }); return; }
-      if (r.error === 'rate') { msg.innerHTML = `<p>${bi(...MSG.rate)}</p>`; return; }
+      if (r.error === 'full' || r.error === 'date') {
+        // The day list may be stale (page left open, wrong phone clock, owner closed a day): rebuild it.
+        const picked = fd.date;
+        days = upcomingClinicDays(new Date(), settings);
+        form.querySelector('.b-days').innerHTML = days.map(dayHtml).join('');
+        const still = r.error === 'full' ? null : form.querySelector(`[name="date"][value="${CSS.escape(picked)}"]:not(:disabled)`);
+        if (still) still.checked = true;
+        const why = r.error === 'full' ? MSG.full : MSG.gone;
+        err('date', why);
+        msg.innerHTML = `<p>${bi(...why)}</p>${fallbackHtml(checked.value, clinic, MSG.orAsk)}`;
+        return;
+      }
+      if (r.error === 'rate') { msg.innerHTML = `<p>${bi(...MSG.rate)}</p>${fallbackHtml(checked.value, clinic, MSG.orAsk)}`; return; }
       if (MSG[r.error] && !r.fallback && ['name', 'phone', 'problem'].includes(r.error)) { err(r.error, MSG[r.error]); return; }
       msg.innerHTML = fallbackHtml(checked.value, clinic);
     });
