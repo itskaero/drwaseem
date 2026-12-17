@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<!--#include head-->
+<script type="module" src="/assets/js/doctor.js"></script>
+</head>
+<body class="page-doctor">
+<!--#include header-->
+<main id="main" class="wrap doctor-page">
+<h1><span class="u" lang="ur">آنے والے مریض</span><span class="e" lang="en">Expected patients</span></h1>
+<form id="login" class="card d-login" hidden>
+<label class="b-field" for="dpw"><span><span class="u" lang="ur">پاس ورڈ</span><span class="e" lang="en">Password</span></span></label>
+<input id="dpw" class="d-input" type="password" autocomplete="current-password" required>
+<p class="d-err b-err" role="alert"></p>
+<button type="submit" class="btn btn-primary"><span class="u" lang="ur">فہرست دیکھیں</span><span class="e" lang="en">Show the list</span></button>
+</form>
+<section id="list" hidden aria-live="polite"></section>
+</main>
+</body>
+</html>

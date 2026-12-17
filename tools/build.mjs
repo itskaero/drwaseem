@@ -31,6 +31,13 @@ export function build() {
     path: '/',
     body: renderHomeBody(content),
   }));
+  write('doctor/index.html', renderPage('doctor', {
+    ...common,
+    robots: '<meta name="robots" content="noindex,nofollow">',
+    title: `Doctor list | ${content.clinic.name.en}`,
+    description: 'Private list for the clinic doctors.',
+    path: '/doctor/',
+  }));
   return { content, common };
 }
 

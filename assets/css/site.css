@@ -378,3 +378,28 @@ html:not(.en) .b-field input[dir="ltr"] { text-align: right; }
 .b-n { display: grid; justify-items: center; }
 .b-n b { font-size: 64px; line-height: 1.1; color: var(--navy); }
 .b-shot { font-size: 18px; color: var(--soft); }
+
+/* ---------- Doctor list (private) ---------- */
+.doctor-page { padding-top: 10px; max-width: 760px; }
+.d-login { display: grid; gap: 8px; margin-top: 12px; max-width: 420px; }
+.d-input { font: inherit; font-size: 20px; min-height: 56px; padding: 6px 14px; border-radius: 14px; border: 2px solid var(--line); }
+.d-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.d-bar small { color: var(--soft); font-size: 15px; margin-inline-end: auto; }
+.d-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.d-tab { display: grid; min-width: 140px; padding: 8px 14px; border-radius: 16px; border: 2px solid var(--line); background: #fff; color: var(--navy); font: inherit; text-align: start; cursor: pointer; }
+.d-tab b { font-weight: 400; font-size: 19px; }
+html.en .d-tab b { font-weight: 650; font-size: 16px; }
+.d-tab small { font-size: 15px; color: var(--soft); }
+.d-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.d-tab[aria-selected="true"] small { color: #cfe3ee; }
+.d-hours { color: var(--soft); margin: 10px 0 6px; font-size: 17px; }
+.d-rows { display: grid; gap: 10px; padding: 0; list-style: none; }
+.d-row { display: grid; grid-template-columns: 64px 1fr; gap: 6px 12px; align-items: center; padding: 14px; }
+.d-n { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--teal-bg); color: var(--navy); font-size: 32px; font-weight: 700; }
+.d-name { font-size: 22px; }
+.d-for, .d-prob { color: var(--soft); font-size: 17px; }
+.d-prob { color: var(--teal-ink); }
+.d-acts { grid-column: 1 / -1; display: flex; gap: 8px; }
+.d-acts .btn { flex: 1; }
+.d-empty { color: var(--soft); text-align: center; }
+.page-doctor { padding-bottom: 20px; }
