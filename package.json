@@ -1,0 +1,15 @@
+{
+  "name": "drwaseem-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "e2e": "node --test --test-concurrency=1 \"tests/e2e/*.e2e.mjs\"",
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "budget": "node tools/check-budget.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

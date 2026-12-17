@@ -1,0 +1,11 @@
+{
+  "showQueueNumber": false,
+  "showHomeCareLane": false,
+  "bookingDaysAhead": 4,
+  "maxBookingsPerDay": 100,
+  "emergency": {
+    "stroke": true, "epilepsy": true, "migraine": true, "sciatica": true, "dementia": true, "cough": true,
+    "diabetes": false, "parkinsons": false, "restless-legs": false, "muscle-pain": false, "fever": false
+  },
+  "closed": []
+}
