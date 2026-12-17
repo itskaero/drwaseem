@@ -95,7 +95,7 @@ html.en .note { font-size: 14px; }
 
 /* Chapter: the stage (Genesys-style dark panel with the drawing on orbit lines) */
 .notice { margin: 8px auto 26px; max-width: 1000px; }
-.stage { position: relative; color: #eafffb; border-radius: 30px; overflow: hidden; padding: 14px 18px 74px; background: radial-gradient(120% 80% at 15% 0%, #5cc0b5 0%, #1f6f6c 34%, #0e3134 68%, #091a1c 100%); box-shadow: 0 40px 70px -42px rgba(8, 30, 32, .85); }
+.stage { position: relative; color: #eafffb; border-radius: 30px; padding: 14px 18px 74px; background: radial-gradient(120% 80% at 15% 0%, #5cc0b5 0%, #1f6f6c 34%, #0e3134 68%, #091a1c 100%); box-shadow: 0 40px 70px -42px rgba(8, 30, 32, .85); }
 .stage-top { display: flex; justify-content: space-between; font-size: 15px; color: rgba(234, 255, 251, .68); }
 .stage-in { display: grid; gap: 4px; align-items: center; }
 .art-frame { position: relative; max-width: 540px; width: 100%; margin-inline: auto; }
@@ -145,7 +145,7 @@ html.en .big { font-size: 19px; }
 .danger-list li { background: #fff; border-radius: 14px; padding: 8px 14px; border-inline-start: 6px solid var(--red); }
 
 /* Clinic call-to-action */
-.cta { display: grid; gap: 4px; align-items: center; color: #fff; border-radius: 28px; padding: 10px 22px 24px; overflow: hidden; background: radial-gradient(120% 100% at 85% 0%, #2c8f8a 0, #174d57 42%, #0d2434 100%); box-shadow: 0 30px 60px -40px rgba(8, 30, 40, .9); }
+.cta { display: grid; gap: 4px; align-items: center; color: #fff; border-radius: 28px; padding: 10px 22px 24px; background: radial-gradient(120% 100% at 85% 0%, #2c8f8a 0, #174d57 42%, #0d2434 100%); box-shadow: 0 30px 60px -40px rgba(8, 30, 40, .9); }
 .cta-art { width: min(260px, 70%); margin-inline: auto; }
 @media (min-width: 720px) { .cta { grid-template-columns: 250px 1fr; padding: 18px 28px; } .cta-art { width: 100%; } }
 .cta .btn-primary { background: #fff; color: var(--navy); }
@@ -310,7 +310,7 @@ html.en .hero-text .lead { font-size: 16px; }
 @media (hover: hover) { .tiles a:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -30px rgba(8, 30, 32, .95); } }
 .tile-n { position: absolute; top: 10px; inset-inline-start: 14px; font-size: 12px; opacity: .65; }
 .tile-t { padding-inline: 8px; font-size: 22px; line-height: 1.8; color: #fff; }
-.tile-s { padding-inline: 8px; font-size: 15px; line-height: 1.8; color: rgba(234, 255, 251, .72); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile-s { padding-inline: 8px; font-size: 15px; line-height: 1.9; color: rgba(234, 255, 251, .72); }
 html.en .tile-t { font-size: 17px; font-weight: 650; line-height: 1.3; }
 html.en .tile-s { font-size: 13px; line-height: 1.4; }
 

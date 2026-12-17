@@ -28,7 +28,7 @@
       { "ur": "زبردستی نہ پکڑیں", "en": "Don't hold the person down" },
       { "ur": "پوری طرح ہوش آنے تک کچھ نہ کھلائیں پلائیں", "en": "Don't give food or drink before they are fully awake" }
     ],
-    "go": { "ur": "فوراً ہسپتال کی ایمرجنسی لے جائیں اگر دورہ 5 منٹ سے زیادہ رہے، ہوش آنے سے پہلے دوسرا دورہ پڑے، سانس میں دشواری ہو، یا شدید چوٹ لگ جائے۔", "en": "Go to a hospital emergency at once if it lasts more than 5 minutes, a second seizure starts before they wake, breathing is difficult, or there is a serious injury." }
+    "go": { "ur": "فوراً ہسپتال کی ایمرجنسی لے جائیں اگر دورہ 5 منٹ سے زیادہ رہے، ہوش آنے سے پہلے دوسرا دورہ پڑے، سانس میں دشواری ہو، یا شدید چوٹ لگ جائے۔", "en": "Go to a hospital emergency at once if it lasts more than 5 minutes, a second seizure starts before they wake, breathing is difficult, or there is a serious injury." }
   },
   "breathing": {
     "title": { "ur": "سانس یا سینے کی تکلیف", "en": "Breathing or chest trouble" },

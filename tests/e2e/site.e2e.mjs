@@ -125,3 +125,43 @@ test('every visible button is at least 56px tall (elderly thumbs)', async () => 
     assert.deepEqual(small, [], path);
   }
 });
+
+// Nastaliq letters rise and fall well outside their line box. Any box that clips (overflow or
+// line-clamp) must leave room around Urdu text, or words lose their tops, tails or whole letters.
+test('no Urdu text sits against a clipping edge', async () => {
+  for (const width of [360, 1280]) {
+    const p = await page({ viewport: { width, height: 800 } });
+    for (const path of ['/', '/amraz/stroke.html', '/amraz/diabetes.html', '/#book?problem=migraine']) {
+      await p.goto(`${srv.base}${path}`);
+      await p.waitForFunction(() => document.documentElement.dataset.settings);
+      await p.evaluate(() => document.querySelectorAll('.rv').forEach((e) => e.classList.add('in')));
+      const hits = await p.evaluate(() => {
+        const out = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const t = walker.currentNode;
+          const el = t.parentElement;
+          if (!/[\u0600-\u06FF]/.test(t.textContent) || el.closest('.sr, [hidden], template, script')) continue;
+          if (!el.getClientRects().length) continue;
+          const r = document.createRange();
+          r.selectNodeContents(t);
+          const rects = [...r.getClientRects()].filter((x) => x.width && x.height);
+          if (!rects.length) continue;
+          const top = Math.min(...rects.map((x) => x.top)), bottom = Math.max(...rects.map((x) => x.bottom));
+          const left = Math.min(...rects.map((x) => x.left)), right = Math.max(...rects.map((x) => x.right));
+          for (let a = el; a && a !== document.body; a = a.parentElement) {
+            const cs = getComputedStyle(a);
+            if (!/hidden|clip|auto|scroll/.test(cs.overflowX + cs.overflowY) && cs.webkitLineClamp === 'none') continue;
+            const box = a.getBoundingClientRect();
+            if (top - box.top < 6 || box.bottom - bottom < 8 || left < box.left - 1 || right > box.right + 1)
+              out.push(`${a.className} ⊃ "${t.textContent.trim().slice(0, 24)}"`);
+            break;
+          }
+        }
+        return [...new Set(out)];
+      });
+      assert.deepEqual(hits, [], `${width}px ${path}`);
+    }
+    await p.close();
+  }
+});
