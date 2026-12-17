@@ -21,7 +21,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; scroll-padding-bottom: 96px; }
 body {
   margin: 0;
   color: var(--navy);
@@ -332,3 +332,49 @@ html.en .creds { font-size: 15px; }
 .faq summary { cursor: pointer; padding: 8px 0; font-size: 21px; list-style-position: inside; }
 html.en .faq summary { font-size: 17px; font-weight: 600; }
 .faq p { color: var(--soft); padding-bottom: 10px; }
+
+/* ---------- Booking ---------- */
+.booking { padding: 18px; }
+.b-form { display: grid; gap: 18px; }
+.b-step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.b-step legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 8px; font-size: 22px; }
+html.en .b-step legend { font-size: 18px; font-weight: 650; }
+.b-step legend i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-size: 16px; flex: none; }
+.b-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.b-day, .b-prob { position: relative; cursor: pointer; border-radius: 18px; border: 2px solid var(--line); background: #fff; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.b-day input, .b-prob input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: inherit; }
+.b-day { display: grid; padding: 10px 14px; min-height: 76px; }
+.b-day b { font-weight: 400; font-size: 21px; }
+html.en .b-day b { font-weight: 650; font-size: 17px; }
+.b-day small { color: var(--soft); font-size: 15px; line-height: 1.7; }
+.b-day:has(input:checked), .b-prob:has(input:checked) { border-color: var(--teal); background: var(--teal-bg); box-shadow: 0 0 0 3px rgba(31, 154, 168, .25); }
+.b-day:has(input:focus-visible), .b-prob:has(input:focus-visible) { outline: 3px solid #f0b93a; outline-offset: 2px; }
+.b-day.is-closed { cursor: not-allowed; opacity: .6; background: #f1f4f6; }
+.b-day.is-closed small { color: var(--red-ink); }
+.b-probs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.b-prob { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 10px 6px; text-align: center; }
+.b-prob .ic { width: 52px; height: 52px; }
+.b-prob span { font-size: 17px; line-height: 1.7; }
+html.en .b-prob span { font-size: 14px; line-height: 1.3; }
+.b-now { margin-top: 12px; padding: 14px 16px; border-radius: 18px; background: var(--red-bg); border: 2px solid var(--red); }
+.b-now-q { font-size: 22px; color: var(--red-ink); }
+.b-now-go { margin-top: 10px; color: var(--red-ink); font-size: 20px; }
+.b-field { display: grid; gap: 4px; margin-top: 10px; }
+.b-field span { font-size: 18px; }
+.b-field input { font: inherit; font-size: 20px; min-height: 56px; padding: 6px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--navy); width: 100%; }
+.b-field input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgba(31, 154, 168, .25); }
+.b-field input[dir="ltr"] { text-align: start; font-family: system-ui, sans-serif; letter-spacing: .04em; }
+html:not(.en) .b-field input[dir="ltr"] { text-align: right; }
+.b-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.b-err { color: var(--red-ink); font-size: 17px; min-height: 0; }
+.b-err:empty { display: none; }
+.b-submit { width: 100%; margin-top: 16px; font-size: 22px; }
+.b-submit.is-busy { opacity: .7; cursor: progress; }
+.b-msg:not(:empty) { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: #fff7e6; border: 2px solid #f0b93a; }
+.b-done { display: grid; gap: 8px; text-align: center; justify-items: center; }
+.b-tick { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; font: 700 32px/1 system-ui, sans-serif; }
+.b-when { font-size: 24px; color: var(--teal-ink); }
+.b-q { max-width: 32em; padding: 10px 16px; border-radius: 16px; background: var(--teal-bg); }
+.b-n { display: grid; justify-items: center; }
+.b-n b { font-size: 64px; line-height: 1.1; color: var(--navy); }
+.b-shot { font-size: 18px; color: var(--soft); }

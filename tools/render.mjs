@@ -193,7 +193,8 @@ ${lane('lane-teal', { ur: 'ہفتہ یا اتوار کلینک آئیں', en: 'C
 <section id="book" class="wrap scene-wide">
 <h2>${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</h2>
 <p class="lead">${bi({ ur: 'دن، تکلیف اور نام چنیں۔ بس تین قدم۔', en: 'Pick a day, the problem and your name. Just three steps.' })}</p>
-<div id="booking-app" class="card booking" aria-live="polite"></div>
+<div id="booking-app" class="card booking" aria-live="polite" data-clinic="${esc(JSON.stringify({ address: clinic.address, phone: clinic.phone, phoneDisplay: clinic.phoneDisplay }))}"></div>
+<script type="module" src="/assets/js/booking.js"></script>
 <noscript><p class="card">${bi({ ur: 'وقت لینے کے لیے واٹس ایپ کریں یا فون کریں:', en: 'To book, WhatsApp or call:' })} <a href="https://wa.me/${esc(clinic.wa)}">WhatsApp</a> · <a href="tel:${esc(clinic.phone)}" class="n">${esc(clinic.phoneDisplay)}</a></p></noscript>
 <script type="application/json" id="problems">${JSON.stringify(problems).replace(/</g, '\\u003c')}</script>
 <template id="problem-icons">${icons}</template>
