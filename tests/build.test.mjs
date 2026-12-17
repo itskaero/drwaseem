@@ -52,6 +52,19 @@ test('each chapter page has ordered scenes and hidden emergency', () => {
   }
 });
 
+test('chapter opens on a stage with its drawing, orbit and page counter', () => {
+  const sorted = [...chapters].sort((a, b) => a.order - b.order);
+  sorted.forEach((c, i) => {
+    const h = read(`amraz/${c.slug}.html`);
+    const stage = h.slice(h.indexOf('class="stage'), h.indexOf('id="signs"'));
+    assert.match(stage, /class="art-frame"/);
+    assert.match(stage, /<svg class="orbit"/);
+    assert.match(stage, /<svg class="drawing"/);
+    assert.ok(stage.includes(`${i + 1} / ${sorted.length}`), `${c.slug} counter`);
+    assert.match(stage, /<h1>/);
+  });
+});
+
 test('prev/next links walk the chapters in order', () => {
   const sorted = [...chapters].sort((a, b) => a.order - b.order);
   const h = read(`amraz/${sorted[1].slug}.html`);
@@ -79,7 +92,14 @@ test('home page sections are in story order', () => {
 
 test('home links every chapter and hides the home-care lane', () => {
   const h = read('index.html');
-  assert.equal((h.match(/href="\/amraz\/[a-z-]+\.html"/g) || []).length, 11);
+  for (const c of chapters) {
+    const links = h.match(new RegExp(`href="/amraz/${c.slug}\\.html"`, 'g')) || [];
+    assert.equal(links.length, 2, `${c.slug}: one hero rail link and one tile`);
+  }
+  const rail = h.slice(h.indexOf('class="rail"'), h.indexOf('id="emergency-strip"'));
+  assert.equal((rail.match(/<a /g) || []).length, 11, 'hero rail has 11 problem buttons');
+  const tiles = h.slice(h.indexOf('class="tiles"'), h.indexOf('id="clinic"'));
+  assert.equal((tiles.match(/<svg class="drawing"/g) || []).length, 11, 'each tile shows its drawing');
   assert.match(h, /<div[^>]*data-homecare[^>]*hidden/);
   assert.match(h, /href="tel:\+923163368734"/);
   assert.match(h, /wa\.me\/923163368734/);

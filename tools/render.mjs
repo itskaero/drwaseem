@@ -34,6 +34,12 @@ const a11y = (svg, cls) => svg.trim().replace(/^<svg /, `<svg class="${cls}" ari
 export const inlineArt = (name) => a11y(read(`assets/art/${name}.svg`), 'drawing');
 export const inlineIcon = (name) => a11y(read(`assets/art/icons/${name}.svg`), 'ic');
 
+/** Thin orbit rings + crosshair drawn behind every drawing (same viewBox, so they line up). */
+export const ORBIT = '<svg class="orbit" aria-hidden="true" focusable="false" viewBox="0 0 320 240" fill="none" stroke="#dffffa">'
+  + '<g stroke-opacity=".16"><circle cx="160" cy="120" r="62"/><circle cx="160" cy="120" r="92"/><circle cx="160" cy="120" r="118" stroke-dasharray="2 7"/>'
+  + '<path d="M18 120h284M160 0v240"/><rect x="62" y="22" width="196" height="196" rx="2" stroke-opacity=".5"/></g>'
+  + '<g fill="#dffffa" stroke="none" opacity=".8"><circle cx="68" cy="120" r="2.4"/><circle cx="252" cy="120" r="2.4"/><circle cx="160" cy="28" r="2.4"/><circle cx="160" cy="212" r="2.4"/></g></svg>';
+
 const list = (items, cls = '') => `<ul${cls ? ` class="${cls}"` : ''}>${items.map((x) => `<li>${x.icon ? inlineIcon(x.icon) : ''}<span>${bi(x)}</span></li>`).join('')}</ul>`;
 
 export function renderEmergencySheet(em) {
@@ -50,16 +56,25 @@ export function renderEmergencySheet(em) {
 
 const SIGNS_TITLE = { ur: 'علامات پہچانیں', en: 'Know the signs' };
 
-export function renderChapterBody(c, { prev, next, clinic }) {
+export function renderChapterBody(c, { prev, next, clinic, index = 1, total = 1 }) {
   const myth = c.myth
     ? `<section id="myth" class="scene myth rv"><div class="card myth-card"><p class="tag">${bi({ ur: 'غلط فہمی', en: 'Myth' })}</p><p class="big">${bi(c.myth.myth)}</p></div><div class="card fact-card"><p class="tag">${bi({ ur: 'حقیقت', en: 'Fact' })}</p><p class="big">${bi(c.myth.fact)}</p></div></section>`
     : '';
   const link = (ch, rel, label) =>
     ch ? `<a href="/amraz/${ch.slug}.html" rel="${rel}" class="pager-${rel}"><small>${bi(label)}</small><b>${bi(ch.title)}</b></a>` : '<span></span>';
   const pager = `<nav class="pager" aria-label="Chapters">${link(prev, 'prev', { ur: 'پچھلی کہانی', en: 'Previous story' })}<a href="/#amraz" class="pager-all">${bi({ ur: 'تمام بیماریاں', en: 'All conditions' })}</a>${link(next, 'next', { ur: 'اگلی کہانی', en: 'Next story' })}</nav>`;
-  return `<section id="notice" class="scene notice">
-<div class="art-frame">${inlineArt(c.art)}</div>
-<div class="notice-text"><p class="kicker">${bi(c.notice.character)}</p><h1>${bi(c.title)}</h1><p class="tagline">${bi(c.tagline)}</p><p class="story">${bi(c.notice.text)}</p></div>
+  const [s1, s2] = c.signs;
+  return `<section id="notice" class="notice">
+<div class="stage">
+<div class="stage-top"><span>${bi({ ur: 'کہانی', en: 'Story' })}</span><span class="n">[ ${index} / ${total} ]</span></div>
+<div class="stage-in">
+<div class="art-frame">${ORBIT}${inlineArt(c.art)}
+<p class="callout c1" aria-hidden="true"><i></i>${bi(s1)}</p>
+<p class="callout c2" aria-hidden="true"><i></i>${bi(s2)}</p></div>
+<div class="stage-title"><p class="kicker">${bi(c.notice.character)}</p><h1>${bi(c.title)}</h1><p class="tagline">${bi(c.tagline)}</p></div>
+</div>
+</div>
+<p class="story glass">${bi(c.notice.text)}</p>
 </section>
 <section id="signs" class="scene rv"><h2>${bi(c.signsTitle ?? SIGNS_TITLE)}</h2>${list(c.signs, 'signs')}${c.signsNote ? `<p class="note">${bi(c.signsNote)}</p>` : ''}</section>
 ${myth}
@@ -67,8 +82,8 @@ ${myth}
 <h2>${bi({ ur: 'فوراً ہسپتال کب جائیں', en: 'When to go to hospital now' })}</h2><p>${bi(c.emergency.intro)}</p>${list(c.emergency.items, 'danger-list')}
 <button type="button" class="btn btn-red" data-open-emergency>${bi({ ur: 'ایمرجنسی میں کیا کریں', en: 'What to do in an emergency' })}</button>
 </section>
-<section id="clinic-cta" class="scene cta rv"><h2>${bi({ ur: 'کلینک کب آئیں', en: 'When to come to the clinic' })}</h2><p>${bi(c.clinic)}</p>
-<div class="actions"><a class="btn btn-primary" href="/#book?problem=${esc(c.slug)}">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</a><a class="btn btn-ghost" href="tel:${esc(clinic.phone)}">${bi({ ur: 'فون کریں', en: 'Call' })} <span class="n">${esc(clinic.phoneDisplay)}</span></a></div>
+<section id="clinic-cta" class="scene cta rv"><div class="cta-art">${inlineArt('clinic')}</div><div class="cta-text"><h2>${bi({ ur: 'کلینک کب آئیں', en: 'When to come to the clinic' })}</h2><p>${bi(c.clinic)}</p>
+<div class="actions"><a class="btn btn-primary" href="/#book?problem=${esc(c.slug)}">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</a><a class="btn btn-ghost" href="tel:${esc(clinic.phone)}">${bi({ ur: 'فون کریں', en: 'Call' })} <span class="n">${esc(clinic.phoneDisplay)}</span></a></div></div>
 </section>
 ${pager}`;
 }
@@ -84,7 +99,7 @@ export function renderChapter(chapter, ctx) {
     title: `${chapter.title.ur} · ${chapter.title.en} | ${ctx.common.clinic.name.en}`,
     description: `${chapter.tagline.en}. ${ctx.common.clinic.name.en}.`,
     path: `/amraz/${chapter.slug}.html`,
-    body: renderChapterBody(chapter, { prev: ctx.prev, next: ctx.next, clinic: ctx.common.clinic }),
+    body: renderChapterBody(chapter, { prev: ctx.prev, next: ctx.next, clinic: ctx.common.clinic, index: ctx.index, total: ctx.total }),
   });
 }
 
@@ -109,16 +124,28 @@ export function renderHomeBody({ chapters, clinic, emergency, homeCare }) {
     : `<div class="avatar" aria-hidden="true">${inlineIcon('stethoscope')}</div>`}
 <div><h3>${bi(d.name)}</h3><p class="kicker">${bi(d.role)}</p><ul class="creds">${d.credentials.map((c) => `<li>${bi(c)}</li>`).join('')}</ul></div></article>`;
 
+  const railLink = (c) => `<li><a href="/amraz/${c.slug}.html">${inlineIcon(c.icon)}<span class="sr">${bi(c.title)}</span></a></li>`;
   return `<section id="top" class="hero wrap">
+<div class="hero-card">
+<div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<img class="hero-photo" src="/assets/img/dr-waseem.webp" alt="${esc(waseem.name.en)}" width="600" height="1062" fetchpriority="high" decoding="async">
+<div class="glass hero-visit">
+<p class="glass-k"><span>${bi({ ur: 'اگلا کلینک', en: 'Next clinic' })}</span><span class="live">${bi({ ur: 'ہفتہ اور اتوار', en: 'Sat & Sun' })}</span></p>
+<p id="next-clinic" class="next-clinic" aria-live="polite"></p>
+<a class="pill" href="#book">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}<i aria-hidden="true">←</i></a>
+</div>
+<p class="glass hero-name"><b>${bi(waseem.name)}</b>${credLine.map((c) => `<small>${bi(c)}</small>`).join('')}</p>
 <div class="hero-text">
 <p class="kicker">${bi(clinic.taglines[0])}</p>
 <h1>${bi({ ur: 'شوگر، دماغ اور اعصاب کا علاج، اب جام پور میں', en: 'Diabetes, brain and nerve care, now in Jampur' })}</h1>
 <p class="lead">${bi(clinic.about)}</p>
-<p id="next-clinic" class="next-clinic" aria-live="polite"></p>
 <div class="actions"><a class="btn btn-primary" href="#book">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</a><a class="btn btn-ghost" href="tel:${esc(clinic.phone)}">${bi({ ur: 'فون کریں', en: 'Call' })} <span class="n">${esc(clinic.phoneDisplay)}</span></a></div>
 </div>
-<figure class="hero-doc"><img src="/assets/img/dr-waseem.webp" alt="${esc(waseem.name.en)}" width="600" height="1062" fetchpriority="high" decoding="async">
-<figcaption><b>${bi(waseem.name)}</b>${credLine.map((c) => `<small>${bi(c)}</small>`).join('')}</figcaption></figure>
+<div class="hero-rail">
+<p class="bubble">${bi({ ur: 'آپ کو کیا تکلیف ہے؟ تصویر پر ٹچ کریں', en: 'What is troubling you? Tap a picture' })}</p>
+<ul class="rail">${chapters.map(railLink).join('')}</ul>
+</div>
+</div>
 </section>
 
 <section id="emergency-strip" class="strip">
@@ -153,7 +180,7 @@ ${lane('lane-teal', { ur: 'ہفتہ یا اتوار کلینک آئیں', en: 'C
 <section id="amraz" class="wrap scene-wide rv">
 <h2>${bi({ ur: 'آپ کو کیا تکلیف ہے؟', en: 'What’s troubling you?' })}</h2>
 <p class="lead">${bi({ ur: 'تصویر پر ٹچ کریں اور اس بیماری کی کہانی پڑھیں۔', en: 'Tap a picture to read the story of that condition.' })}</p>
-<ul class="tiles">${chapters.map((c) => `<li><a href="/amraz/${c.slug}.html">${inlineIcon(c.icon)}<span>${bi(c.title)}</span></a></li>`).join('')}</ul>
+<ul class="tiles">${chapters.map((c, i) => `<li><a href="/amraz/${c.slug}.html"><span class="tile-n n">${String(i + 1).padStart(2, '0')}</span>${inlineArt(c.art)}<span class="tile-t">${bi(c.title)}</span><span class="tile-s">${bi(c.tagline)}</span></a></li>`).join('')}</ul>
 </section>
 
 <section id="clinic" class="wrap scene-wide rv">

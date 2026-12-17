@@ -22,7 +22,7 @@ export function build() {
   const content = loadContent();
   const common = { clinic: content.clinic, emergencySheet: renderEmergencySheet(content.emergency), art: { heart: inlineArt('heart-ecg') } };
   content.chapters.forEach((c, i) => {
-    write(`amraz/${c.slug}.html`, renderChapter(c, { common, prev: content.chapters[i - 1], next: content.chapters[i + 1] }));
+    write(`amraz/${c.slug}.html`, renderChapter(c, { common, prev: content.chapters[i - 1], next: content.chapters[i + 1], index: i + 1, total: content.chapters.length }));
   });
   write('index.html', renderPage('home', {
     ...common,
