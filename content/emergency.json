@@ -1,0 +1,42 @@
+{
+  "title": { "ur": "ایمرجنسی میں کیا کریں", "en": "What to do in an emergency" },
+  "lead": { "ur": "ایمرجنسی میں وقت نہ لیں اور پیغام نہ بھیجیں۔ فوراً قریبی ہسپتال کی ایمرجنسی جائیں۔", "en": "In an emergency, don't book and don't message. Go straight to the nearest hospital emergency." },
+  "stroke": {
+    "title": { "ur": "فالج کی علامات", "en": "Signs of a stroke" },
+    "intro": { "ur": "ان میں سے کوئی ایک علامت بھی اچانک ظاہر ہو تو فوراً قریبی ہسپتال کی ایمرجنسی پہنچیں۔ علامات شروع ہونے کا وقت نوٹ کر لیں۔", "en": "If even one of these appears suddenly, go straight to the nearest hospital emergency. Note the time it started." },
+    "items": [
+      { "icon": "face-droop", "ur": "چہرہ ٹیڑھا ہونا", "en": "Face drooping" },
+      { "icon": "arm-weak", "ur": "بازو یا ٹانگ کی کمزوری", "en": "Arm or leg weakness" },
+      { "icon": "speech", "ur": "بولنے یا سمجھنے میں دشواری", "en": "Trouble speaking" },
+      { "icon": "balance", "ur": "توازن بگڑنا", "en": "Loss of balance" },
+      { "icon": "vision", "ur": "اچانک نظر کا جانا", "en": "Sudden loss of vision" },
+      { "icon": "headache", "ur": "اچانک شدید سر درد", "en": "Sudden severe headache" }
+    ]
+  },
+  "seizure": {
+    "title": { "ur": "مرگی کا دورہ", "en": "A seizure" },
+    "intro": { "ur": "دورہ عموماً چند منٹ میں خود ختم ہو جاتا ہے۔ آپ کا کام مریض کو چوٹ سے بچانا ہے۔", "en": "Most seizures stop on their own within a few minutes. Your job is to keep the person safe from injury." },
+    "items": [
+      { "ur": "گھڑی دیکھ کر وقت نوٹ کریں", "en": "Note the time on a clock" },
+      { "ur": "مریض کو کروٹ پر لٹائیں", "en": "Turn the person on their side" },
+      { "ur": "کالر اور تنگ کپڑے ڈھیلے کریں", "en": "Loosen the collar and tight clothing" },
+      { "ur": "سخت اور تیز چیزیں دور ہٹائیں", "en": "Move hard and sharp things away" },
+      { "ur": "ہوش آنے تک ساتھ رہیں، پھر تسلی دیں", "en": "Stay until they wake, then reassure them" }
+    ],
+    "dont": [
+      { "ur": "منہ میں چمچ، انگلی یا کوئی چیز نہ ڈالیں", "en": "Don't put a spoon, finger or anything in the mouth" },
+      { "ur": "زبردستی نہ پکڑیں", "en": "Don't hold the person down" },
+      { "ur": "پوری طرح ہوش آنے تک کچھ نہ کھلائیں پلائیں", "en": "Don't give food or drink before they are fully awake" }
+    ],
+    "go": { "ur": "فوراً ہسپتال کی ایمرجنسی لے جائیں اگر دورہ 5 منٹ سے زیادہ رہے، ہوش آنے سے پہلے دوسرا دورہ پڑے، سانس میں دشواری ہو، یا شدید چوٹ لگ جائے۔", "en": "Go to a hospital emergency at once if it lasts more than 5 minutes, a second seizure starts before they wake, breathing is difficult, or there is a serious injury." }
+  },
+  "breathing": {
+    "title": { "ur": "سانس یا سینے کی تکلیف", "en": "Breathing or chest trouble" },
+    "intro": { "ur": "ان میں سے کچھ بھی ہو تو فوراً ایمرجنسی جائیں۔", "en": "If any of these happen, go to emergency at once." },
+    "items": [
+      { "ur": "سانس لینے میں شدید دشواری", "en": "Severe difficulty breathing" },
+      { "ur": "سینے میں شدید درد", "en": "Severe chest pain" },
+      { "ur": "کھانسی میں خون آنا", "en": "Coughing up blood" }
+    ]
+  }
+}

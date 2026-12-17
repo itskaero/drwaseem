@@ -1,0 +1,32 @@
+{
+  "slug": "diabetes",
+  "order": 3,
+  "art": "diabetes",
+  "post": "FB_IMG_1797508869578.jpg",
+  "title": { "ur": "شوگر (ذیابیطس)", "en": "Diabetes" },
+  "tagline": { "ur": "شوگر قابو میں رکھیں، دماغ صحت مند رکھیں", "en": "Control blood sugar for a healthier brain" },
+  "notice": {
+    "character": { "ur": "نسیم بی بی، 62 سال", "en": "Naseem Bibi, 62" },
+    "text": { "ur": "نسیم بی بی کو برسوں سے شوگر تھی، مگر دوا کبھی لیتیں کبھی چھوڑ دیتیں۔ پھر وہ چیزیں بھولنے لگیں۔ ڈاکٹر نے بتایا کہ بے قابو شوگر خون کی نالیوں اور دماغ کے خلیوں کو بھی نقصان پہنچاتی ہے۔", "en": "Naseem Bibi had diabetes for years but took her medicine on and off. Then she began forgetting things. The doctor explained that uncontrolled sugar also damages blood vessels and brain cells." }
+  },
+  "signsTitle": { "ur": "ان چیزوں کو قابو میں رکھیں", "en": "Keep these in check" },
+  "signs": [
+    { "icon": "glucometer", "ur": "کھانے سے پہلے شوگر 80 سے 130", "en": "Sugar before meals: 80–130" },
+    { "icon": "food", "ur": "کھانے کے بعد شوگر 180 سے کم", "en": "Sugar after meals: under 180" },
+    { "icon": "bp", "ur": "بلڈ پریشر 130/80 سے کم", "en": "Blood pressure under 130/80" },
+    { "icon": "weight", "ur": "ہر بار وزن کی جانچ", "en": "Weight checked at every visit" },
+    { "icon": "brain", "ur": "بے قابو شوگر سے دماغ کو نقصان", "en": "Uncontrolled sugar harms the brain" }
+  ],
+  "signsNote": { "ur": "شوگر mg/dL میں ہے۔ یہ امریکن ڈائبیٹیز ایسوسی ایشن کے عمومی اہداف ہیں، آپ کا ہدف ڈاکٹر طے کریں گے۔", "en": "Sugar in mg/dL. These are general American Diabetes Association goals for many adults; your doctor will set yours." },
+  "myth": null,
+  "emergency": {
+    "source": "draft",
+    "intro": { "ur": "ان میں سے کچھ بھی ہو تو فوراً ایمرجنسی جائیں:", "en": "Go to emergency at once if:" },
+    "items": [
+      { "ur": "الجھن، بے ہوشی یا دورہ پڑے", "en": "Confusion, fainting or a fit" },
+      { "ur": "شوگر 70 سے کم ہو، پسینہ یا کپکپی ہو، اور میٹھا لینے کے 15 منٹ بعد بھی ٹھیک نہ ہو", "en": "Sugar below 70 with sweating or shaking that doesn't improve 15 minutes after taking something sweet" },
+      { "ur": "شوگر 300 سے زیادہ ہو اور ساتھ قے، تیز سانس یا غنودگی ہو", "en": "Sugar above 300 with vomiting, heavy breathing or drowsiness" }
+    ]
+  },
+  "clinic": { "ur": "کلینک پر شوگر، بلڈ پریشر اور وزن کی جانچ ہوتی ہے، اور خوراک اور دوا کا منصوبہ بنایا جاتا ہے۔ گھر کی ریڈنگز ساتھ لائیں۔", "en": "At the clinic, sugar, blood pressure and weight are checked and a diet and medicine plan is made. Bring your home readings." }
+}

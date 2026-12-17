@@ -1,0 +1,71 @@
+{
+  "name": { "ur": "ذیابیطس اینڈ نیورومیڈیسن کلینک، جام پور", "en": "Diabetes & Neuromedicine Clinic, Jampur" },
+  "short": { "ur": "شوگر، دماغ اور اعصاب کا علاج", "en": "Diabetes, brain and nerve care" },
+  "taglines": [
+    { "ur": "آپ کی صحت، ہماری ترجیح", "en": "Your health, our priority" },
+    { "ur": "آج کی بہتر صحت، کل کا روشن جام پور", "en": "Better health today, a brighter Jampur tomorrow" }
+  ],
+  "phone": "+923163368734",
+  "phoneDisplay": "0316 3368734",
+  "wa": "923163368734",
+  "address": { "ur": "نیو مارکیٹ، بھٹی چوک کے قریب، جام پور", "en": "New Market, near Bhatti Chowk, Jampur" },
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=New+Market+Bhatti+Chowk+Jampur",
+  "hours": [
+    { "weekday": 6, "day": { "ur": "ہفتہ", "en": "Saturday" }, "time": { "ur": "سہ پہر 3 بجے سے رات 10 بجے تک", "en": "3 PM – 10 PM" } },
+    { "weekday": 0, "day": { "ur": "اتوار", "en": "Sunday" }, "time": { "ur": "صبح 9 بجے سے شام 5 بجے تک", "en": "9 AM – 5 PM" } }
+  ],
+  "about": {
+    "ur": "جام پور میں شوگر، فالج، مرگی، سر درد، اعصاب اور عام اندرونی بیماریوں کا علاج، ایک ہی جگہ۔ ہر ہفتے اور اتوار، بہاولپور کے ماہر ڈاکٹر خود معائنہ کرتے ہیں۔",
+    "en": "Care for diabetes, stroke, epilepsy, headache, nerve and general internal illness in one place in Jampur. Every Saturday and Sunday, a consultant from Bahawalpur sees patients in person."
+  },
+  "doctors": [
+    {
+      "name": { "ur": "ڈاکٹر وسیم سجاد پتافی", "en": "Dr. Waseem Sajjad Pitafi" },
+      "role": { "ur": "ماہرِ امراضِ طب، دماغ و اعصاب", "en": "Consultant physician, brain and nerves" },
+      "photo": "assets/img/dr-waseem.webp",
+      "credentials": [
+        { "ur": "ایم بی بی ایس، ایم ڈی (انٹرنل میڈیسن)", "en": "MBBS, MD (Internal Medicine)" },
+        { "ur": "کلینیکل نیورولوجی میں سرٹیفائیڈ، آغا خان یونیورسٹی", "en": "Certified in Clinical Neurology, Aga Khan University" },
+        { "ur": "فالج کے علاج میں سرٹیفائیڈ", "en": "Certified in Stroke Management" },
+        { "ur": "کنسلٹنٹ فزیشن، شعبہ نیورولوجی، بہاول وکٹوریہ ہسپتال، بہاولپور", "en": "Consultant Physician, Neurology Department, Bahawal Victoria Hospital, Bahawalpur" }
+      ]
+    },
+    {
+      "name": { "ur": "ڈاکٹر فاطمہ طاہر", "en": "Dr. Fatima Tahir" },
+      "role": { "ur": "جنرل فزیشن", "en": "General Physician" },
+      "photo": null,
+      "credentials": [
+        { "ur": "ایم بی بی ایس، ایف سی پی ایس (کمیونٹی میڈیسن)", "en": "MBBS, FCPS (Community Medicine)" }
+      ]
+    }
+  ],
+  "services": [
+    { "icon": "glucometer", "title": { "ur": "شوگر چیکنگ", "en": "Blood sugar check" }, "text": { "ur": "اپنے خون میں شوگر کی مقدار جانیں اور صحت بہتر بنائیں۔", "en": "Know your blood sugar and improve your health." } },
+    { "icon": "bp", "title": { "ur": "بلڈ پریشر چیکنگ", "en": "Blood pressure check" }, "text": { "ur": "بلڈ پریشر کو قابو میں رکھیں، دل کی صحت محفوظ رکھیں۔", "en": "Keep blood pressure under control and protect your heart." } },
+    { "icon": "weight", "title": { "ur": "وزن کی جانچ", "en": "Weight check" }, "text": { "ur": "ہر بار وزن دیکھنے سے خوراک اور دوا کا منصوبہ بہتر بنتا ہے۔", "en": "Regular weighing helps adjust the diet and medicine plan." } },
+    { "icon": "pharmacy", "title": { "ur": "ادویات کی فراہمی", "en": "Pharmacy" }, "text": { "ur": "معیاری اور مستند ادویات، آپ کی سہولت کے لیے۔", "en": "Genuine, quality medicines on site." } },
+    { "icon": "diet", "title": { "ur": "غذا اور طرزِ زندگی کا مشورہ", "en": "Diet and lifestyle advice" }, "text": { "ur": "بہتر غذا اور صحت مند زندگی کے لیے رہنمائی۔", "en": "Guidance on better food and a healthier life." } }
+  ],
+  "sugarTargets": {
+    "note": { "ur": "شوگر mg/dL میں ہے۔ یہ امریکن ڈائبیٹیز ایسوسی ایشن کے عمومی اہداف ہیں، آپ کا ہدف ڈاکٹر طے کریں گے۔", "en": "Sugar in mg/dL. These are general American Diabetes Association goals for many adults; your doctor will set yours." }
+  },
+  "faq": [
+    {
+      "q": { "ur": "کلینک کن دنوں میں کھلا ہوتا ہے؟", "en": "Which days is the clinic open?" },
+      "a": { "ur": "ہفتہ سہ پہر 3 بجے سے رات 10 بجے تک، اور اتوار صبح 9 بجے سے شام 5 بجے تک۔ عید یا دوسری چھٹی پر آنے سے پہلے فون کر لیں۔", "en": "Saturday 3 pm to 10 pm and Sunday 9 am to 5 pm. Please call first on Eid and other holidays." }
+    },
+    {
+      "q": { "ur": "وقت کیسے لیا جائے؟", "en": "How do I get an appointment?" },
+      "a": { "ur": "اوپر دیے گئے فارم سے وقت لیں، یا 0316 3368734 پر کال کریں۔ تصدیق کا انتظار ضروری نہیں، مقررہ دن کلینک آ جائیں۔", "en": "Book with the form above, or call 0316 3368734. No confirmation is needed; just come on your booked day." }
+    },
+    {
+      "q": { "ur": "معائنے پر کیا ساتھ لائیں؟", "en": "What should I bring?" },
+      "a": { "ur": "پرانی رپورٹس اور نسخے، جو دوائیں چل رہی ہیں ان کے پیکٹ، اور گھر پر چیک کی ہوئی شوگر یا بلڈ پریشر کی ریڈنگز۔", "en": "Old reports and prescriptions, the packets of medicines being taken, and any sugar or blood pressure readings from home." }
+    },
+    {
+      "q": { "ur": "کیا ایمرجنسی میں کلینک آ سکتے ہیں؟", "en": "Can I come to the clinic in an emergency?" },
+      "a": { "ur": "نہیں۔ فالج، لمبے دورے، بے ہوشی، سینے میں شدید درد یا سانس کی شدید دشواری میں فوراً قریبی ہسپتال کی ایمرجنسی جائیں۔", "en": "No. For stroke, a long seizure, unconsciousness, severe chest pain or severe breathlessness, go straight to the nearest hospital emergency." }
+    }
+  ],
+  "disclaimer": { "ur": "اس صفحے کی معلومات آگاہی کے لیے ہیں اور ڈاکٹر کے معائنے کا متبادل نہیں۔", "en": "The information here is for awareness and does not replace an examination by a doctor." }
+}

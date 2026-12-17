@@ -1,0 +1,35 @@
+{
+  "slug": "parkinsons",
+  "order": 6,
+  "art": "parkinsons",
+  "post": "FB_IMG_1797508879284.jpg",
+  "title": { "ur": "رعشہ (پارکنسنز)", "en": "Parkinson’s and tremor" },
+  "tagline": { "ur": "بروقت تشخیص سے علاج ممکن ہے", "en": "Timely diagnosis makes treatment possible" },
+  "notice": {
+    "character": { "ur": "اللہ دتہ، 67 سال", "en": "Allah Ditta, 67" },
+    "text": { "ur": "اللہ دتہ کا ہاتھ آرام کے وقت بھی کانپتا رہتا۔ چال سست ہو گئی اور وہ جھک کر چلنے لگے۔ سب نے کہا عمر کا تقاضا ہے، مگر یہ ایک اعصابی بیماری تھی جس کا علاج ہے۔", "en": "Allah Ditta's hand shook even at rest. His walk slowed and he began to stoop. Everyone said it was his age, but it was a nerve disease that can be treated." }
+  },
+  "signs": [
+    { "icon": "tremor", "ur": "ہاتھوں اور جسم کا کانپنا", "en": "Trembling of hands or body" },
+    { "icon": "stiffness", "ur": "پٹھوں کی جکڑن", "en": "Muscle stiffness" },
+    { "icon": "slow", "ur": "حرکت میں سستی", "en": "Slowness of movement" },
+    { "icon": "balance", "ur": "چلنے اور توازن میں دشواری", "en": "Trouble walking and balancing" },
+    { "icon": "speech-writing", "ur": "بولنے اور لکھنے میں تبدیلی", "en": "Changes in speech and handwriting" },
+    { "icon": "stooped", "ur": "جھک کر چلنا", "en": "Stooped posture" }
+  ],
+  "myth": {
+    "myth": { "ur": "یہ تو بس بڑھاپا ہے", "en": "It's just old age" },
+    "fact": { "ur": "رعشہ ایک اعصابی مسئلہ ہے۔ علامات کو عمر کا تقاضا سمجھ کر نظر انداز نہ کریں، اور خود ساختہ علاج کے بجائے ماہرِ اعصاب سے رجوع کریں۔", "en": "Parkinson's is a nerve problem. Don't dismiss the signs as old age; see a nerve specialist instead of treating yourself." }
+  },
+  "emergency": {
+    "source": "draft",
+    "intro": { "ur": "فوراً ایمرجنسی جائیں اگر:", "en": "Go to emergency at once if:" },
+    "items": [
+      { "ur": "حالت اچانک بہت بگڑ جائے یا نئی الجھن ہو", "en": "Sudden marked worsening or new confusion" },
+      { "ur": "گرنے سے سر پر چوٹ لگے", "en": "A fall with a head injury" },
+      { "ur": "نگلنے میں دشواری ہو یا گلے میں کھانا پھنسے", "en": "Choking or being unable to swallow" },
+      { "ur": "تیز بخار کے ساتھ جسم شدید اکڑ جائے", "en": "High fever with severe stiffness" }
+    ]
+  },
+  "clinic": { "ur": "رعشہ کی علامات ہوں تو جلد معائنہ کروائیں۔ دوا کے ساتھ فزیوتھراپی، ورزش اور متوازن غذا کو معمول بنائیں۔", "en": "If you have signs of Parkinson's, get checked early. Along with medicine, make physiotherapy, exercise and a balanced diet part of daily life." }
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "stroke",
+  "order": 1,
+  "art": "stroke",
+  "post": "FB_IMG_1797508890178.jpg",
+  "title": { "ur": "فالج", "en": "Stroke" },
+  "tagline": { "ur": "فالج کو سمجھیں، زندگی کو محفوظ بنائیں", "en": "Understand stroke, keep life safe" },
+  "notice": {
+    "character": { "ur": "رشید صاحب، 58 سال", "en": "Rashid sahib, 58" },
+    "text": { "ur": "چائے پیتے پیتے رشید صاحب کا کپ ہاتھ سے چھوٹ گیا۔ بات کرنے لگے تو الفاظ صاف نہیں نکل رہے تھے اور چہرہ ایک طرف جھکا ہوا تھا۔ بیٹے نے فوراً گھڑی دیکھی اور انہیں سیدھا ہسپتال لے گیا۔", "en": "Over tea, Rashid sahib's cup slipped from his hand. When he tried to speak the words came out blurred, and one side of his face drooped. His son checked the clock and took him straight to hospital." }
+  },
+  "signs": [
+    { "icon": "face-droop", "ur": "چہرہ ٹیڑھا ہونا", "en": "Face drooping" },
+    { "icon": "arm-weak", "ur": "بازو یا ٹانگ کی کمزوری", "en": "Arm or leg weakness" },
+    { "icon": "speech", "ur": "بولنے یا سمجھنے میں دشواری", "en": "Trouble speaking or understanding" },
+    { "icon": "balance", "ur": "چلنے میں لڑکھڑاہٹ، توازن بگڑنا", "en": "Staggering, loss of balance" },
+    { "icon": "vision", "ur": "دھندلا پن یا ایک آنکھ کی بینائی جانا", "en": "Blurring or loss of sight in one eye" },
+    { "icon": "headache", "ur": "اچانک شدید سر درد", "en": "Sudden severe headache" }
+  ],
+  "myth": {
+    "myth": { "ur": "فالج صرف بوڑھوں کو ہوتا ہے", "en": "Only old people get strokes" },
+    "fact": { "ur": "فالج نوجوانوں کو بھی ہو سکتا ہے۔ بلڈ پریشر، شوگر، تمباکو نوشی اور کم جسمانی سرگرمی اس کا خطرہ بڑھاتے ہیں۔", "en": "Young people can have strokes too. High blood pressure, diabetes, smoking and too little activity raise the risk." }
+  },
+  "emergency": {
+    "source": "post",
+    "intro": { "ur": "ان میں سے کوئی ایک علامت بھی اچانک ظاہر ہو تو فوراً قریبی ہسپتال کی ایمرجنسی پہنچیں۔ علامات شروع ہونے کا وقت نوٹ کر لیں۔ بروقت علاج مستقل معذوری اور جان کے نقصان سے بچا سکتا ہے۔", "en": "If even one of these appears suddenly, go straight to the nearest hospital emergency and note the time it started. Treatment in time can prevent permanent disability and save a life." },
+    "items": [
+      { "ur": "چہرہ اچانک ٹیڑھا ہو جائے", "en": "The face suddenly droops" },
+      { "ur": "بازو یا ٹانگ اچانک کمزور ہو جائے", "en": "An arm or leg suddenly goes weak" },
+      { "ur": "بولنے یا سمجھنے میں اچانک دشواری", "en": "Sudden trouble speaking or understanding" },
+      { "ur": "اچانک توازن بگڑنا یا نظر جانا", "en": "Sudden loss of balance or sight" },
+      { "ur": "اچانک شدید سر درد", "en": "A sudden severe headache" }
+    ]
+  },
+  "clinic": { "ur": "فالج کی تشخیص، علاج، فالو اپ اور فالج کے بعد بحالی کے لیے کلینک آئیں۔ بلڈ پریشر اور شوگر کی باقاعدہ جانچ بھی یہیں ہوتی ہے۔", "en": "Come to the clinic for stroke diagnosis, treatment, follow-up and recovery after a stroke. Blood pressure and sugar are checked here too." }
+}
