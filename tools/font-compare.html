@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu font check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+body{margin:0;padding:12px;background:#f3f8fa;color:#14325a;font-size:18px}
+section{background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+small{display:block;font:12px/1.4 system-ui;direction:ltr;color:#55708a}
+h2{font-size:26px;margin:0}
+p{margin:0}
+b{display:inline-block;margin-top:8px;background:#14325a;color:#fff;border-radius:99px;padding:6px 18px;font-weight:400}
+</style></head><body>
+<script>
+const fonts=[['Gulzar','1.9'],['Noto Nastaliq Urdu','2.3'],['Noto Naskh Arabic','1.7']];
+for(const [f,lh] of fonts)document.write(`<section style="font-family:'${f}';line-height:${lh}"><small>${f} · 18px · line-height ${lh}</small><h2>فالج کو سمجھیں، زندگی کو محفوظ بنائیں</h2><p>ان میں سے کوئی ایک علامت بھی اچانک ظاہر ہو تو فوراً قریبی ہسپتال کی ایمرجنسی پہنچیں۔ علامات شروع ہونے کا وقت نوٹ کر لیں۔</p><b>واٹس ایپ پر وقت لیں</b></section>`);
+</script>
+</body></html>
