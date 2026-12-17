@@ -1,6 +1,6 @@
 // Static build: content/*.json + src/*.html → index.html, amraz/*.html, doctor/index.html
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
-import { renderChapter, renderEmergencySheet, inlineArt, renderPage, renderHomeBody } from './render.mjs';
+import { renderChapter, renderEmergencySheet, renderPage, renderHomeBody } from './render.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const json = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
@@ -20,7 +20,7 @@ export function loadContent() {
 
 export function build() {
   const content = loadContent();
-  const common = { clinic: content.clinic, emergencySheet: renderEmergencySheet(content.emergency), art: { heart: inlineArt('heart-ecg') } };
+  const common = { clinic: content.clinic, emergencySheet: renderEmergencySheet(content.emergency) };
   content.chapters.forEach((c, i) => {
     write(`amraz/${c.slug}.html`, renderChapter(c, { common, prev: content.chapters[i - 1], next: content.chapters[i + 1], index: i + 1, total: content.chapters.length }));
   });

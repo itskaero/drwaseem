@@ -141,7 +141,7 @@ test('no Urdu text sits against a clipping edge', async () => {
         while (walker.nextNode()) {
           const t = walker.currentNode;
           const el = t.parentElement;
-          if (!/[\u0600-\u06FF]/.test(t.textContent) || el.closest('.sr, [hidden], template, script')) continue;
+          if (!/[\u0600-\u06FF]/.test(t.textContent) || el.closest('.sr, [hidden], template, script, [data-decor]')) continue;
           if (!el.getClientRects().length) continue;
           const r = document.createRange();
           r.selectNodeContents(t);
@@ -166,19 +166,19 @@ test('no Urdu text sits against a clipping edge', async () => {
   }
 });
 
-test('hero cards never cover each other or the round icons (both languages, desktop)', async () => {
-  for (const lang of ['ur', 'en']) {
-    const p = await page({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+test('hero labels and the visit card never cover the headline, text or buttons', async () => {
+  for (const [lang, width] of [['ur', 1280], ['en', 1280], ['ur', 960], ['en', 960]]) {
+    const p = await page({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
     await p.goto(`${srv.base}/?lang=${lang}`);
     await p.waitForFunction(() => document.documentElement.dataset.ready);
     const hits = await p.evaluate(() => {
       const r = (el) => el.getBoundingClientRect();
       const meet = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-      const cards = [...document.querySelectorAll('.hero-name, .hero-visit')];
-      const others = [...document.querySelectorAll('.rail li, .hero-text, .hero-rail .bubble')];
+      const cards = [...document.querySelectorAll('.hero-visit, .hero-tags li')];
+      const others = [...document.querySelectorAll('.hero-text > *')];
       return cards.flatMap((c) => others.filter((o) => meet(r(c), r(o))).map((o) => `${c.className} × ${o.className || o.tagName}`));
     });
-    assert.deepEqual(hits, [], `${lang}: overlapping hero pieces`);
+    assert.deepEqual(hits, [], `${lang} ${width}px: overlapping hero pieces`);
     await p.context().close();
   }
 });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { bi, fill, includes, inlineArt, inlineIcon } from '../tools/render.mjs';
 
@@ -91,7 +91,7 @@ import { PROBLEM_SLUGS } from '../assets/js/problems.js';
 test('home page sections are in story order', () => {
   run();
   const h = read('index.html');
-  const ids = ['top', 'emergency-strip', 'when', 'amraz', 'clinic', 'book', 'visit', 'faq'];
+  const ids = ['top', 'emergency-strip', 'when', 'amraz', 'book', 'clinic', 'visit', 'faq'];
   const at = ids.map((id) => h.indexOf(`id="${id}"`));
   at.forEach((v, i) => assert.ok(v > 0, `missing #${ids[i]}`));
   assert.deepEqual([...at].sort((a, b) => a - b), at);
@@ -101,11 +101,9 @@ test('home links every chapter and hides the home-care lane', () => {
   const h = read('index.html');
   for (const c of chapters) {
     const links = h.match(new RegExp(`href="/amraz/${c.slug}\\.html"`, 'g')) || [];
-    assert.equal(links.length, 2, `${c.slug}: one hero rail link and one tile`);
+    assert.equal(links.length, 1, `${c.slug}: one tile`);
   }
-  const rail = h.slice(h.indexOf('class="rail"'), h.indexOf('id="emergency-strip"'));
-  assert.equal((rail.match(/<a /g) || []).length, 11, 'hero rail has 11 problem buttons');
-  const tiles = h.slice(h.indexOf('class="tiles"'), h.indexOf('id="clinic"'));
+  const tiles = h.slice(h.indexOf('class="tiles"'), h.indexOf('id="book"'));
   const imgs = tiles.match(/<img class="drawing" src="\/assets\/art\/[a-z-]+\.svg"[^>]*loading="lazy"/g) || [];
   assert.equal(imgs.length, 11, 'each tile shows its drawing as a lazy image (keeps the home DOM small)');
   assert.match(h, /<div[^>]*data-homecare[^>]*hidden/);
@@ -150,4 +148,30 @@ test('each chapter ends with a next-story card showing the next picture', () => 
     const h = read(`amraz/${c.slug}.html`);
     assert.match(h, new RegExp(`<a class="next-story" href="/amraz/${next.slug}\\.html" rel="next">[\\s\\S]*?src="/assets/art/${next.art}\\.svg"`), c.slug);
   });
+});
+
+test('every page reads in Noto Nastaliq Urdu, the standard print style', () => {
+  for (const p of ['index.html', 'amraz/stroke.html', 'doctor/index.html']) {
+    const h = read(p);
+    assert.match(h, /family=Noto\+Nastaliq\+Urdu/, p);
+    assert.doesNotMatch(h, /Gulzar/, p);
+  }
+  const css = readFileSync(new URL('assets/css/site.css', root), 'utf8');
+  assert.match(css, /"Noto Nastaliq Urdu"/);
+  assert.doesNotMatch(css, /Gulzar/);
+});
+
+test('home hero shows the doctor cut out of his photo, with two blurred echoes', () => {
+  const h = read('index.html');
+  const hero = h.slice(h.indexOf('id="top"'), h.indexOf('id="emergency-strip"'));
+  assert.match(hero, /<img class="hero-doc" src="\/assets\/img\/dr-waseem-cutout\.webp" alt="[^"]+"/);
+  assert.equal((hero.match(/class="hero-ghost[^"]*"[^>]*alt=""/g) || []).length, 2, 'echoes are hidden from screen readers');
+  assert.match(hero, /id="next-clinic"/);
+  assert.ok(existsSync(new URL('assets/img/dr-waseem-cutout.webp', root)));
+});
+
+test('home has the story line between the conditions and booking', () => {
+  const h = read('index.html');
+  const at = h.indexOf('class="storyline');
+  assert.ok(at > h.indexOf('id="amraz"') && at < h.indexOf('id="book"'));
 });

@@ -158,7 +158,7 @@ Apart from those tagged drafts, medical wording comes **only** from the clinic's
   - **Red reserved for emergencies.**
   - Flat, friendly figures like the posts, and rounded cards.
   - *(My call: drop the dusk-dark theme and the background music from the current site, for readability and data cost.)*
-- **Urdu font:** **Gulzar** (Google Fonts), a Nastaliq with tighter line height and lighter weight than Noto Nastaliq Urdu. Load it with `display=swap`; subset or self-host if that keeps the size down. *(My call: before committing, render a test line at 18 px on a 360 px viewport in Gulzar, Noto Nastaliq Urdu and Noto Naskh Arabic, and keep Gulzar unless it is clearly worse.)* English uses a system or light sans, as now.
+- **Urdu font:** **Gulzar** (Google Fonts), a Nastaliq with tighter line height and lighter weight than Noto Nastaliq Urdu. Load it with `display=swap`; subset or self-host if that keeps the size down. *(My call: before committing, render a test line at 18 px on a 360 px viewport in Gulzar, Noto Nastaliq Urdu and Noto Naskh Arabic, and keep Gulzar unless it is clearly worse.)* English uses a system or light sans, as now. **Changed 2026-12-18 at the owner's request:** Gulzar read as "a bit off" (cramped body text), so every page now uses **Noto Nastaliq Urdu**, the standard print style, with line height 2.2 for body text; English uses Inter Tight.
 - **Numbers and phone numbers:** Latin digits in an isolated LTR span (existing `.n` / `.lat` pattern).
 - **Drawings (inline SVG, original, one per chapter plus a few general ones):**
   - heartbeat / ECG line (general, footer)

@@ -70,7 +70,7 @@ function initMotion() {
   const play = new IntersectionObserver((entries) => {
     for (const e of entries) e.target.classList.toggle('play', e.isIntersecting);
   });
-  $$('.art-frame, .foot-art, .hero-card, .tiles a, .cta-art').forEach((el) => play.observe(el));
+  $$('.art-frame, .hero-card, .tiles a').forEach((el) => play.observe(el));
 }
 
 function initEmergency() {
