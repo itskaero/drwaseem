@@ -1,0 +1,4 @@
+# Copy to worker/.dev.vars for `npx wrangler dev` (never commit .dev.vars)
+GITHUB_TOKEN=github_pat_xxx
+DOCTOR_PASSWORD=change-me
+BOOKINGS_REPO=itskaero/drwaseem-bookings-test
