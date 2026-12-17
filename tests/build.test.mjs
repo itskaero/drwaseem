@@ -51,7 +51,11 @@ test('each chapter page has ordered scenes and hidden emergency', () => {
     assert.match(h, /href="tel:\+923163368734"/);
     assert.match(h, /data-open-emergency/);
     assert.doesNotMatch(h, /\{\{|<!--#include/);
-    assert.ok(h.includes(c.notice.text.ur.replace(/'/g, '&#39;')), `${c.slug} story text`);
+    const story = h.match(/<p class="story">([\s\S]*?)<\/p>/)?.[1] ?? '';
+    const ur = story.match(/<span class="u" lang="ur">([\s\S]*?)<\/span><span class="e"/)?.[1] ?? '';
+    assert.ok((ur.match(/<span class="s">/g) || []).length >= 2, `${c.slug} story is split into sentences`);
+    const plain = ur.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+    assert.equal(plain, c.notice.text.ur.replace(/\s+/g, ' ').trim(), `${c.slug} story text intact`);
   }
 });
 
@@ -127,4 +131,23 @@ test('settings-controlled booking lines ship hidden', () => {
   const h = read('index.html');
   assert.match(h, /id="booking-app"/);
   assert.match(h, /<noscript>[\s\S]*wa\.me\/923163368734[\s\S]*<\/noscript>/);
+});
+
+test('a tile picture and its chapter hero share a view-transition name, so tapping morphs one into the other', () => {
+  const home = read('index.html');
+  for (const c of chapters) {
+    const name = `art-${c.slug}`;
+    assert.match(home, new RegExp(`<img class="drawing" src="/assets/art/${c.art}\\.svg"[^>]*view-transition-name: ${name}`), c.slug);
+    assert.match(read(`amraz/${c.slug}.html`), new RegExp(`class="art-frame" style="view-transition-name: ${name}"`), c.slug);
+  }
+  assert.match(readFileSync(new URL('assets/css/site.css', root), 'utf8'), /@view-transition\s*\{\s*navigation:\s*auto/);
+});
+
+test('each chapter ends with a next-story card showing the next picture', () => {
+  const sorted = [...chapters].sort((a, b) => a.order - b.order);
+  sorted.slice(0, -1).forEach((c, i) => {
+    const next = sorted[i + 1];
+    const h = read(`amraz/${c.slug}.html`);
+    assert.match(h, new RegExp(`<a class="next-story" href="/amraz/${next.slug}\\.html" rel="next">[\\s\\S]*?src="/assets/art/${next.art}\\.svg"`), c.slug);
+  });
 });

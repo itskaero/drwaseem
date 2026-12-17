@@ -13,6 +13,12 @@ export function bi(B, tag = 'span') {
   return `<${tag} class="u" lang="ur">${esc(B.ur)}</${tag}><${tag} class="e" lang="en">${esc(B.en)}</${tag}>`;
 }
 
+/** Urdu story split into sentences so each can light up on its own as it scrolls past. */
+export function storyHtml(B) {
+  const parts = String(B.ur ?? '').trim().split(/(?<=[۔.!?؟])\s+/).filter(Boolean);
+  return `<span class="u" lang="ur">${parts.map((p) => `<span class="s">${esc(p)}</span>`).join(' ')}</span><span class="e" lang="en">${esc(B.en)}</span>`;
+}
+
 const get = (data, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), data);
 
 /** {{a.b}} → escaped value, {{{a.b}}} → raw HTML. Missing paths render as ''. */
@@ -36,7 +42,7 @@ export const inlineIcon = (name) => a11y(read(`assets/art/icons/${name}.svg`), '
 
 /** Thin orbit rings + crosshair drawn behind every drawing (same viewBox, so they line up). */
 export const ORBIT = '<svg class="orbit" aria-hidden="true" focusable="false" viewBox="0 0 320 240" fill="none" stroke="#dffffa">'
-  + '<g stroke-opacity=".16"><circle cx="160" cy="120" r="62"/><circle cx="160" cy="120" r="92"/><circle cx="160" cy="120" r="118" stroke-dasharray="2 7"/>'
+  + '<g stroke-opacity=".16"><circle cx="160" cy="120" r="62"/><circle cx="160" cy="120" r="92"/><circle class="spin" cx="160" cy="120" r="118" stroke-dasharray="2 7"/>'
   + '<path d="M18 120h284M160 0v240"/><rect x="62" y="22" width="196" height="196" rx="2" stroke-opacity=".5"/></g>'
   + '<g fill="#dffffa" stroke="none" opacity=".8"><circle cx="68" cy="120" r="2.4"/><circle cx="252" cy="120" r="2.4"/><circle cx="160" cy="28" r="2.4"/><circle cx="160" cy="212" r="2.4"/></g></svg>';
 
@@ -62,19 +68,22 @@ export function renderChapterBody(c, { prev, next, clinic, index = 1, total = 1 
     : '';
   const link = (ch, rel, label) =>
     ch ? `<a href="/amraz/${ch.slug}.html" rel="${rel}" class="pager-${rel}"><small>${bi(label)}</small><b>${bi(ch.title)}</b></a>` : '<span></span>';
-  const pager = `<nav class="pager" aria-label="Chapters">${link(prev, 'prev', { ur: 'پچھلی کہانی', en: 'Previous story' })}<a href="/#amraz" class="pager-all">${bi({ ur: 'تمام بیماریاں', en: 'All conditions' })}</a>${link(next, 'next', { ur: 'اگلی کہانی', en: 'Next story' })}</nav>`;
+  const nextCard = next
+    ? `<a class="next-story" href="/amraz/${next.slug}.html" rel="next"><img src="/assets/art/${next.art}.svg" alt="" width="320" height="240" loading="lazy" decoding="async" style="view-transition-name: art-${esc(next.slug)}"><span class="next-text"><small>${bi({ ur: 'اگلی کہانی', en: 'Next story' })}</small><b>${bi(next.title)}</b><span class="next-tag">${bi(next.tagline)}</span></span><span class="next-go" aria-hidden="true">←</span></a>`
+    : '';
+  const pager = `<nav class="pager" aria-label="Chapters">${nextCard}<div class="pager-row">${link(prev, 'prev', { ur: 'پچھلی کہانی', en: 'Previous story' })}<a href="/#amraz" class="pager-all">${bi({ ur: 'تمام بیماریاں', en: 'All conditions' })}</a></div></nav>`;
   const [s1, s2] = c.signs;
   return `<section id="notice" class="notice">
 <div class="stage">
 <div class="stage-top"><span>${bi({ ur: 'کہانی', en: 'Story' })}</span><span class="n">[ ${index} / ${total} ]</span></div>
 <div class="stage-in">
-<div class="art-frame">${ORBIT}${inlineArt(c.art)}
+<div class="art-frame" style="view-transition-name: art-${esc(c.slug)}">${ORBIT}${inlineArt(c.art)}
 <p class="callout c1" aria-hidden="true"><i></i>${bi(s1)}</p>
 <p class="callout c2" aria-hidden="true"><i></i>${bi(s2)}</p></div>
 <div class="stage-title"><p class="kicker">${bi(c.notice.character)}</p><h1>${bi(c.title)}</h1><p class="tagline">${bi(c.tagline)}</p></div>
 </div>
 </div>
-<p class="story glass">${bi(c.notice.text)}</p>
+<p class="story">${storyHtml(c.notice.text)}</p>
 </section>
 <section id="signs" class="scene rv"><h2>${bi(c.signsTitle ?? SIGNS_TITLE)}</h2>${list(c.signs, 'signs')}${c.signsNote ? `<p class="note">${bi(c.signsNote)}</p>` : ''}</section>
 ${myth}
@@ -124,7 +133,7 @@ export function renderHomeBody({ chapters, clinic, emergency, homeCare }) {
     : `<div class="avatar" aria-hidden="true">${inlineIcon('stethoscope')}</div>`}
 <div><h3>${bi(d.name)}</h3><p class="kicker">${bi(d.role)}</p><ul class="creds">${d.credentials.map((c) => `<li>${bi(c)}</li>`).join('')}</ul></div></article>`;
 
-  const railLink = (c) => `<li><a href="/amraz/${c.slug}.html">${inlineIcon(c.icon)}<span class="sr">${bi(c.title)}</span></a></li>`;
+  const railLink = (c, i) => `<li style="--i:${i}"><a href="/amraz/${c.slug}.html">${inlineIcon(c.icon)}<span class="sr">${bi(c.title)}</span></a></li>`;
   return `<section id="top" class="hero wrap">
 <div class="hero-card">
 <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
@@ -180,7 +189,7 @@ ${lane('lane-teal', { ur: 'ہفتہ یا اتوار کلینک آئیں', en: 'C
 <section id="amraz" class="wrap scene-wide rv">
 <h2>${bi({ ur: 'آپ کو کیا تکلیف ہے؟', en: 'What’s troubling you?' })}</h2>
 <p class="lead">${bi({ ur: 'تصویر پر ٹچ کریں اور اس بیماری کی کہانی پڑھیں۔', en: 'Tap a picture to read the story of that condition.' })}</p>
-<ul class="tiles">${chapters.map((c, i) => `<li><a href="/amraz/${c.slug}.html"><span class="tile-n n">${String(i + 1).padStart(2, '0')}</span><img class="drawing" src="/assets/art/${c.art}.svg" alt="" width="320" height="240" loading="lazy" decoding="async"><span class="tile-t">${bi(c.title)}</span><span class="tile-s">${bi(c.tagline)}</span></a></li>`).join('')}</ul>
+<ul class="tiles">${chapters.map((c, i) => `<li style="--i:${i % 4}"><a href="/amraz/${c.slug}.html"><span class="tile-n n">${String(i + 1).padStart(2, '0')}</span><img class="drawing" src="/assets/art/${c.art}.svg" alt="" width="320" height="240" loading="lazy" decoding="async" style="view-transition-name: art-${esc(c.slug)}"><span class="tile-t">${bi(c.title)}</span><span class="tile-s">${bi(c.tagline)}</span></a></li>`).join('')}</ul>
 </section>
 
 <section id="clinic" class="wrap scene-wide rv">

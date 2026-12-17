@@ -165,3 +165,20 @@ test('no Urdu text sits against a clipping edge', async () => {
     await p.close();
   }
 });
+
+test('hero cards never cover each other or the round icons (both languages, desktop)', async () => {
+  for (const lang of ['ur', 'en']) {
+    const p = await page({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    await p.goto(`${srv.base}/?lang=${lang}`);
+    await p.waitForFunction(() => document.documentElement.dataset.ready);
+    const hits = await p.evaluate(() => {
+      const r = (el) => el.getBoundingClientRect();
+      const meet = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const cards = [...document.querySelectorAll('.hero-name, .hero-visit')];
+      const others = [...document.querySelectorAll('.rail li, .hero-text, .hero-rail .bubble')];
+      return cards.flatMap((c) => others.filter((o) => meet(r(c), r(o))).map((o) => `${c.className} × ${o.className || o.tagName}`));
+    });
+    assert.deepEqual(hits, [], `${lang}: overlapping hero pieces`);
+    await p.context().close();
+  }
+});
