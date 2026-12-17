@@ -79,3 +79,18 @@ test('emergency sheet has stroke, seizure, breathing', () => {
   assert.ok(emergency.seizure.dont.length >= 3);
   assert.match(JSON.stringify(emergency.seizure.dont), /چمچ/);
 });
+
+test('exactly 11 chapters in story order', () => {
+  const order = ['stroke', 'epilepsy', 'diabetes', 'migraine', 'dementia', 'parkinsons', 'sciatica', 'restless-legs', 'muscle-pain', 'fever', 'cough'];
+  assert.deepEqual([...chapters].sort((a, b) => a.order - b.order).map((c) => c.slug), order);
+  assert.deepEqual([...chapters].map((c) => c.order).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+});
+
+test('home-care lane is a hidden-by-default draft', () => {
+  const h = read('content/home-care.json');
+  assert.equal(h.source, 'draft');
+  assertBi(h.title, 'home-care.title');
+  assert.ok(h.items.length >= 5 && h.items.length <= 7);
+  h.items.forEach((x, i) => assertBi(x, `home-care.items[${i}]`));
+  assert.equal(settings.showHomeCareLane, false);
+});

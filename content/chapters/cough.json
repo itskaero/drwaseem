@@ -1,0 +1,30 @@
+{
+  "slug": "cough",
+  "order": 11,
+  "art": "cough",
+  "post": "FB_IMG_1797508882353.jpg",
+  "title": { "ur": "خشک اور پرانی کھانسی", "en": "Dry and chronic cough" },
+  "tagline": { "ur": "8 ہفتے یا اس سے زیادہ رہنے والی کھانسی پرانی کھانسی کہلاتی ہے", "en": "A cough lasting 8 weeks or more is called a chronic cough" },
+  "notice": {
+    "character": { "ur": "کلثوم، 55 سال", "en": "Kulsoom, 55" },
+    "text": { "ur": "کلثوم کو کئی مہینوں سے خشک کھانسی تھی جو رات کو بڑھ جاتی۔ شربت پر شربت بدلا مگر آرام نہ آیا۔ معائنے پر پتہ چلا کہ وجہ معدے کی تیزابیت اور بلڈ پریشر کی ایک دوا تھی۔", "en": "Kulsoom had a dry cough for months that got worse at night. She tried syrup after syrup with no relief. At the check-up it turned out the cause was stomach acid and one of her blood pressure medicines." }
+  },
+  "signs": [
+    { "icon": "throat", "ur": "گلے میں خراش یا جلن", "en": "Sore or burning throat" },
+    { "icon": "chest-tight", "ur": "سینے میں جکڑن", "en": "Tight chest" },
+    { "icon": "breathless", "ur": "سانس پھولنا", "en": "Shortness of breath" },
+    { "icon": "hoarse", "ur": "آواز بیٹھ جانا", "en": "Hoarse voice" },
+    { "icon": "night-cough", "ur": "رات کے وقت کھانسی بڑھ جانا", "en": "Worse at night" }
+  ],
+  "myth": null,
+  "emergency": {
+    "source": "post",
+    "intro": { "ur": "فوراً ایمرجنسی جائیں اگر:", "en": "Go to emergency at once if:" },
+    "items": [
+      { "ur": "سانس لینے میں شدید دشواری ہو", "en": "Breathing is severely difficult" },
+      { "ur": "سینے میں شدید درد ہو", "en": "There is severe chest pain" },
+      { "ur": "کھانسی میں خون آ رہا ہو", "en": "You are coughing up blood" }
+    ]
+  },
+  "clinic": { "ur": "کھانسی مسلسل ہے تو خود سے علاج کرنے کے بجائے ڈاکٹر سے معائنہ کروائیں، تاکہ وجہ معلوم ہو اور مناسب علاج شروع ہو سکے۔", "en": "If the cough won't stop, see the doctor instead of treating it yourself, so the cause is found and the right treatment can start." }
+}

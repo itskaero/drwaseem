@@ -1,0 +1,31 @@
+{
+  "slug": "muscle-pain",
+  "order": 9,
+  "art": "muscle-pain",
+  "post": "FB_IMG_1797508886539.jpg",
+  "title": { "ur": "پٹھوں کا درد", "en": "Muscle pain" },
+  "tagline": { "ur": "پٹھوں کا درد معمولی نہیں", "en": "Muscle pain is not a small thing" },
+  "notice": {
+    "character": { "ur": "ارشد، 38 سال", "en": "Arshad, 38" },
+    "text": { "ur": "سارا دن ٹرک چلانے کے بعد ارشد کی کمر اور کندھے اکڑ جاتے۔ رات کو پنڈلیوں میں کھچاؤ اٹھتا اور صبح جسم تھکا تھکا رہتا۔ وہ درد کی گولیاں کھا کر پھر کام پر نکل جاتا۔", "en": "After driving a truck all day, Arshad's back and shoulders would stiffen. At night his calves cramped and in the morning his body felt worn out. He took painkillers and went back to work." }
+  },
+  "signs": [
+    { "icon": "back-pain", "ur": "کمر درد", "en": "Back pain" },
+    { "icon": "stiffness", "ur": "پٹھوں کی جکڑن", "en": "Stiff muscles" },
+    { "icon": "tired", "ur": "پٹھوں کی تھکاوٹ", "en": "Muscle fatigue" },
+    { "icon": "sore", "ur": "پٹھوں کی سوزش اور درد", "en": "Soreness and pain" },
+    { "icon": "weak-arm", "ur": "پٹھوں کی کمزوری", "en": "Weak muscles" },
+    { "icon": "cramp", "ur": "پٹھوں کا کھچاؤ", "en": "Cramps and spasms" }
+  ],
+  "myth": null,
+  "emergency": {
+    "source": "draft",
+    "intro": { "ur": "فوراً ایمرجنسی جائیں اگر:", "en": "Go to emergency at once if:" },
+    "items": [
+      { "ur": "شدید درد کے ساتھ پیشاب کا رنگ بہت گہرا، کولا جیسا ہو", "en": "Severe muscle pain with very dark, cola-coloured urine" },
+      { "ur": "کمزوری ٹانگوں سے اوپر بڑھے یا سانس میں دشواری ہو", "en": "Weakness spreading up from the legs, or difficulty breathing" },
+      { "ur": "چوٹ کے بعد درد کے ساتھ سوجن ہو", "en": "Pain with swelling after an injury" }
+    ]
+  },
+  "clinic": { "ur": "اگر درد بار بار ہو یا کم نہ ہو تو کلینک آئیں۔ بروقت علاج اور روک تھام سے مستقل آرام اور فعال زندگی مل سکتی ہے۔", "en": "If the pain keeps coming back or won't ease, come to the clinic. Timely treatment and prevention can bring lasting relief and an active life." }
+}

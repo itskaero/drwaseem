@@ -1,0 +1,29 @@
+{
+  "slug": "restless-legs",
+  "order": 8,
+  "art": "restless-legs",
+  "post": "FB_IMG_1797508872244.jpg",
+  "title": { "ur": "بے چین ٹانگیں", "en": "Restless legs" },
+  "tagline": { "ur": "علامات پہچانیں، پُرسکون نیند پائیں", "en": "Spot the signs, sleep in peace" },
+  "notice": {
+    "character": { "ur": "زبیدہ، 50 سال", "en": "Zubaida, 50" },
+    "text": { "ur": "رات کو بستر پر لیٹتے ہی زبیدہ کی ٹانگوں میں عجیب بے چینی شروع ہو جاتی۔ ٹانگیں ہلائے بغیر چین نہ آتا، اٹھ کر چلتیں تو کچھ سکون ملتا۔ نیند پوری نہ ہوتی اور دن بھر تھکاوٹ رہتی۔", "en": "As soon as Zubaida lay down at night, a strange restlessness started in her legs. She couldn't settle without moving them; walking around brought some relief. She never slept enough and was tired all day." }
+  },
+  "signs": [
+    { "icon": "urge-night", "ur": "شام یا رات کو ٹانگیں ہلانے کی شدید خواہش", "en": "Strong urge to move the legs in the evening or at night" },
+    { "icon": "worse-rest", "ur": "آرام یا لیٹنے پر علامات بڑھنا", "en": "Worse when resting or lying down" },
+    { "icon": "tingle", "ur": "ٹانگوں میں کھنچاؤ یا سوئیاں چبھنے جیسا احساس", "en": "Pulling or pins-and-needles feeling in the legs" },
+    { "icon": "walk-relief", "ur": "چلنے پھرنے سے عارضی سکون", "en": "Walking brings brief relief" },
+    { "icon": "tired", "ur": "نیند میں خلل اور دن بھر تھکاوٹ", "en": "Broken sleep and daytime tiredness" }
+  ],
+  "myth": null,
+  "emergency": {
+    "source": "draft",
+    "intro": { "ur": "فوراً ایمرجنسی جائیں اگر:", "en": "Go to emergency at once if:" },
+    "items": [
+      { "ur": "ایک ٹانگ اچانک سوج جائے، سرخ اور دردناک ہو", "en": "One leg suddenly becomes swollen, red and painful" },
+      { "ur": "جسم کے ایک طرف اچانک کمزوری یا سن پن ہو", "en": "Sudden weakness or numbness on one side of the body" }
+    ]
+  },
+  "clinic": { "ur": "علامات کو نظر انداز نہ کریں۔ بروقت معائنہ کروائیں اور ڈاکٹر کے مشورے کے مطابق علاج کروائیں۔", "en": "Don't ignore the signs. Get checked in time and follow the doctor's treatment." }
+}
