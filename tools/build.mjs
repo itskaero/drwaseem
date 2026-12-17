@@ -1,0 +1,33 @@
+// Static build: content/*.json + src/*.html → index.html, amraz/*.html, doctor/index.html
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { renderChapter, renderEmergencySheet, inlineArt } from './render.mjs';
+
+const ROOT = new URL('../', import.meta.url);
+const json = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
+const write = (rel, html) => {
+  const file = new URL(rel, ROOT);
+  mkdirSync(new URL('./', file), { recursive: true });
+  writeFileSync(file, html.replace(/\r\n/g, '\n'));
+};
+
+export function loadContent() {
+  const chapters = readdirSync(new URL('content/chapters/', ROOT))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => json(`content/chapters/${f}`))
+    .sort((a, b) => a.order - b.order);
+  return { chapters, clinic: json('content/clinic.json'), emergency: json('content/emergency.json'), homeCare: json('content/home-care.json') };
+}
+
+export function build() {
+  const content = loadContent();
+  const common = { clinic: content.clinic, emergencySheet: renderEmergencySheet(content.emergency), art: { heart: inlineArt('heart-ecg') } };
+  content.chapters.forEach((c, i) => {
+    write(`amraz/${c.slug}.html`, renderChapter(c, { common, prev: content.chapters[i - 1], next: content.chapters[i + 1] }));
+  });
+  return { content, common };
+}
+
+if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('build.mjs')) {
+  build();
+  console.log('built');
+}
