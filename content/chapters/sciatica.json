@@ -2,29 +2,77 @@
   "slug": "sciatica",
   "order": 7,
   "art": "sciatica",
+  "icon": "hip-leg",
   "post": "FB_IMG_1797508876533.jpg",
-  "title": { "ur": "کمر سے ٹانگ تک درد", "en": "Sciatica: back-to-leg pain" },
-  "tagline": { "ur": "وجہ جانیں، علامات پہچانیں، بروقت علاج کروائیں", "en": "Know the cause, spot the signs, get treated in time" },
+  "title": {
+    "ur": "کمر سے ٹانگ تک درد",
+    "en": "Sciatica: back-to-leg pain"
+  },
+  "tagline": {
+    "ur": "وجہ جانیں، علامات پہچانیں، بروقت علاج کروائیں",
+    "en": "Know the cause, spot the signs, get treated in time"
+  },
   "notice": {
-    "character": { "ur": "غلام فرید، 45 سال", "en": "Ghulam Farid, 45" },
-    "text": { "ur": "کھیت میں بوری اٹھاتے ہوئے غلام فرید کی کمر میں جھٹکا لگا۔ چند دن بعد درد کولہے سے ہوتا ہوا ٹانگ تک جانے لگا اور پاؤں سن رہنے لگا۔ ڈسک کی خرابی سے عصب پر دباؤ آ گیا تھا۔", "en": "Lifting a sack in the field, Ghulam Farid felt a jolt in his back. A few days later the pain ran from his hip down his leg and his foot stayed numb. A damaged disc was pressing on a nerve." }
+    "character": {
+      "ur": "غلام فرید، 45 سال",
+      "en": "Ghulam Farid, 45"
+    },
+    "text": {
+      "ur": "کھیت میں بوری اٹھاتے ہوئے غلام فرید کی کمر میں جھٹکا لگا۔ چند دن بعد درد کولہے سے ہوتا ہوا ٹانگ تک جانے لگا اور پاؤں سن رہنے لگا۔ ڈسک کی خرابی سے عصب پر دباؤ آ گیا تھا۔",
+      "en": "Lifting a sack in the field, Ghulam Farid felt a jolt in his back. A few days later the pain ran from his hip down his leg and his foot stayed numb. A damaged disc was pressing on a nerve."
+    }
   },
   "signs": [
-    { "icon": "back-pain", "ur": "کمر کے نچلے حصے میں درد", "en": "Pain in the lower back" },
-    { "icon": "hip-leg", "ur": "کولہے سے ٹانگ تک پھیلتا درد", "en": "Pain running from hip to leg" },
-    { "icon": "numb", "ur": "ٹانگ یا پاؤں سن ہونا", "en": "Numbness in the leg or foot" },
-    { "icon": "tingle", "ur": "جھنجھناہٹ یا سوئیاں چبھنے جیسا احساس", "en": "Tingling or pins and needles" },
-    { "icon": "leg-weak", "ur": "ٹانگ یا پاؤں میں کمزوری", "en": "Weakness in the leg or foot" }
+    {
+      "icon": "back-pain",
+      "ur": "کمر کے نچلے حصے میں درد",
+      "en": "Pain in the lower back"
+    },
+    {
+      "icon": "hip-leg",
+      "ur": "کولہے سے ٹانگ تک پھیلتا درد",
+      "en": "Pain running from hip to leg"
+    },
+    {
+      "icon": "numb",
+      "ur": "ٹانگ یا پاؤں سن ہونا",
+      "en": "Numbness in the leg or foot"
+    },
+    {
+      "icon": "tingle",
+      "ur": "جھنجھناہٹ یا سوئیاں چبھنے جیسا احساس",
+      "en": "Tingling or pins and needles"
+    },
+    {
+      "icon": "leg-weak",
+      "ur": "ٹانگ یا پاؤں میں کمزوری",
+      "en": "Weakness in the leg or foot"
+    }
   ],
   "myth": null,
   "emergency": {
     "source": "post",
-    "intro": { "ur": "خطرے کی علامات: فوراً قریبی ایمرجنسی جائیں اگر", "en": "Danger signs: go to the nearest emergency at once if" },
+    "intro": {
+      "ur": "خطرے کی علامات: فوراً قریبی ایمرجنسی جائیں اگر",
+      "en": "Danger signs: go to the nearest emergency at once if"
+    },
     "items": [
-      { "ur": "ٹانگ کی کمزوری بڑھ رہی ہو", "en": "Leg weakness is increasing" },
-      { "ur": "جسم کا نچلا حصہ اچانک سن ہو جائے", "en": "The lower body suddenly goes numb" },
-      { "ur": "پیشاب یا پاخانے پر قابو نہ رہے", "en": "You lose control of urine or stool" }
+      {
+        "ur": "ٹانگ کی کمزوری بڑھ رہی ہو",
+        "en": "Leg weakness is increasing"
+      },
+      {
+        "ur": "جسم کا نچلا حصہ اچانک سن ہو جائے",
+        "en": "The lower body suddenly goes numb"
+      },
+      {
+        "ur": "پیشاب یا پاخانے پر قابو نہ رہے",
+        "en": "You lose control of urine or stool"
+      }
     ]
   },
-  "clinic": { "ur": "درد کو نظر انداز نہ کریں۔ بروقت معائنہ کروائیں اور ڈاکٹر کے مشورے کے مطابق علاج کروائیں۔", "en": "Don't ignore the pain. Get checked in time and follow the doctor's treatment." }
+  "clinic": {
+    "ur": "درد کو نظر انداز نہ کریں۔ بروقت معائنہ کروائیں اور ڈاکٹر کے مشورے کے مطابق علاج کروائیں۔",
+    "en": "Don't ignore the pain. Get checked in time and follow the doctor's treatment."
+  }
 }

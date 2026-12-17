@@ -1,6 +1,6 @@
 // Static build: content/*.json + src/*.html → index.html, amraz/*.html, doctor/index.html
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
-import { renderChapter, renderEmergencySheet, inlineArt } from './render.mjs';
+import { renderChapter, renderEmergencySheet, inlineArt, renderPage, renderHomeBody } from './render.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const json = (rel) => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
@@ -24,6 +24,13 @@ export function build() {
   content.chapters.forEach((c, i) => {
     write(`amraz/${c.slug}.html`, renderChapter(c, { common, prev: content.chapters[i - 1], next: content.chapters[i + 1] }));
   });
+  write('index.html', renderPage('home', {
+    ...common,
+    title: `${content.clinic.name.ur} | ${content.clinic.name.en}`,
+    description: 'Diabetes, stroke, epilepsy, headache and nerve care in Jampur. Dr. Waseem Sajjad Pitafi, Saturday and Sunday. Book online, call 0316 3368734.',
+    path: '/',
+    body: renderHomeBody(content),
+  }));
   return { content, common };
 }
 

@@ -2,34 +2,95 @@
   "slug": "epilepsy",
   "order": 2,
   "art": "epilepsy",
+  "icon": "jerking",
   "post": "FB_IMG_1797508880380.jpg",
-  "title": { "ur": "مرگی اور دورے", "en": "Epilepsy and seizures" },
-  "tagline": { "ur": "دماغ میں غیر معمولی برقی سرگرمی سے بار بار پڑنے والے دورے", "en": "Repeated seizures caused by unusual electrical activity in the brain" },
+  "title": {
+    "ur": "مرگی اور دورے",
+    "en": "Epilepsy and seizures"
+  },
+  "tagline": {
+    "ur": "دماغ میں غیر معمولی برقی سرگرمی سے بار بار پڑنے والے دورے",
+    "en": "Repeated seizures caused by unusual electrical activity in the brain"
+  },
   "notice": {
-    "character": { "ur": "ثنا، 14 سال", "en": "Sana, 14" },
-    "text": { "ur": "اسکول میں ثنا اچانک گر گئی اور اس کا جسم جھٹکے کھانے لگا۔ کوئی چمچ ڈھونڈنے دوڑا، مگر استانی نے اسے کروٹ پر لٹایا، گھڑی دیکھی اور ساتھ بیٹھی رہیں۔ دو منٹ میں دورہ ختم ہو گیا۔", "en": "At school Sana suddenly fell and her body began to jerk. Someone ran for a spoon, but her teacher turned her on her side, checked the clock and stayed beside her. The seizure ended in two minutes." }
+    "character": {
+      "ur": "ثنا، 14 سال",
+      "en": "Sana, 14"
+    },
+    "text": {
+      "ur": "اسکول میں ثنا اچانک گر گئی اور اس کا جسم جھٹکے کھانے لگا۔ کوئی چمچ ڈھونڈنے دوڑا، مگر استانی نے اسے کروٹ پر لٹایا، گھڑی دیکھی اور ساتھ بیٹھی رہیں۔ دو منٹ میں دورہ ختم ہو گیا۔",
+      "en": "At school Sana suddenly fell and her body began to jerk. Someone ran for a spoon, but her teacher turned her on her side, checked the clock and stayed beside her. The seizure ended in two minutes."
+    }
   },
   "signs": [
-    { "icon": "jerking", "ur": "جسم میں جھٹکے لگنا", "en": "Seizures with body jerking" },
-    { "icon": "unconscious", "ur": "بے ہوش ہو جانا", "en": "Loss of consciousness" },
-    { "icon": "confusion", "ur": "دورے کے بعد الجھن", "en": "Confusion after a seizure" },
-    { "icon": "staring", "ur": "ایک جگہ ٹکٹکی باندھ کر دیکھنا", "en": "Staring spells" },
-    { "icon": "twitch", "ur": "غیر ارادی حرکات", "en": "Movements the person can't control" },
-    { "icon": "memory", "ur": "یادداشت میں کمی یا بھولنا", "en": "Memory problems" }
+    {
+      "icon": "jerking",
+      "ur": "جسم میں جھٹکے لگنا",
+      "en": "Seizures with body jerking"
+    },
+    {
+      "icon": "unconscious",
+      "ur": "بے ہوش ہو جانا",
+      "en": "Loss of consciousness"
+    },
+    {
+      "icon": "confusion",
+      "ur": "دورے کے بعد الجھن",
+      "en": "Confusion after a seizure"
+    },
+    {
+      "icon": "staring",
+      "ur": "ایک جگہ ٹکٹکی باندھ کر دیکھنا",
+      "en": "Staring spells"
+    },
+    {
+      "icon": "twitch",
+      "ur": "غیر ارادی حرکات",
+      "en": "Movements the person can't control"
+    },
+    {
+      "icon": "memory",
+      "ur": "یادداشت میں کمی یا بھولنا",
+      "en": "Memory problems"
+    }
   ],
   "myth": {
-    "myth": { "ur": "دورے میں مریض کے منہ میں چمچ ڈالنا چاہیے", "en": "You should put a spoon in the mouth during a seizure" },
-    "fact": { "ur": "منہ میں چمچ، انگلی یا کوئی بھی چیز ڈالنا بالکل غلط اور خطرناک ہے۔ مریض کو کروٹ پر لٹائیں اور وقت نوٹ کریں۔", "en": "Putting a spoon, finger or anything in the mouth is wrong and dangerous. Turn the person on their side and note the time." }
+    "myth": {
+      "ur": "دورے میں مریض کے منہ میں چمچ ڈالنا چاہیے",
+      "en": "You should put a spoon in the mouth during a seizure"
+    },
+    "fact": {
+      "ur": "منہ میں چمچ، انگلی یا کوئی بھی چیز ڈالنا بالکل غلط اور خطرناک ہے۔ مریض کو کروٹ پر لٹائیں اور وقت نوٹ کریں۔",
+      "en": "Putting a spoon, finger or anything in the mouth is wrong and dangerous. Turn the person on their side and note the time."
+    }
   },
   "emergency": {
     "source": "post",
-    "intro": { "ur": "فوراً ہسپتال کی ایمرجنسی لے جائیں اگر:", "en": "Go to a hospital emergency at once if:" },
+    "intro": {
+      "ur": "فوراً ہسپتال کی ایمرجنسی لے جائیں اگر:",
+      "en": "Go to a hospital emergency at once if:"
+    },
     "items": [
-      { "ur": "دورہ 5 منٹ سے زیادہ جاری رہے", "en": "The seizure lasts more than 5 minutes" },
-      { "ur": "ہوش آنے سے پہلے دوسرا دورہ پڑ جائے", "en": "A second seizure starts before they wake" },
-      { "ur": "سانس لینے میں دشواری ہو", "en": "Breathing is difficult" },
-      { "ur": "شدید چوٹ لگ جائے یا سر سے خون نکلے", "en": "There is a serious injury or the head is bleeding" }
+      {
+        "ur": "دورہ 5 منٹ سے زیادہ جاری رہے",
+        "en": "The seizure lasts more than 5 minutes"
+      },
+      {
+        "ur": "ہوش آنے سے پہلے دوسرا دورہ پڑ جائے",
+        "en": "A second seizure starts before they wake"
+      },
+      {
+        "ur": "سانس لینے میں دشواری ہو",
+        "en": "Breathing is difficult"
+      },
+      {
+        "ur": "شدید چوٹ لگ جائے یا سر سے خون نکلے",
+        "en": "There is a serious injury or the head is bleeding"
+      }
     ]
   },
-  "clinic": { "ur": "اگر آپ یا گھر کے کسی فرد کو دورے پڑتے ہیں تو کلینک آئیں۔ بروقت تشخیص اور مناسب علاج سے مرگی کے اکثر مریض نارمل زندگی گزار سکتے ہیں۔", "en": "If you or someone at home has seizures, come to the clinic. With timely diagnosis and the right treatment, most people with epilepsy live a normal life." }
+  "clinic": {
+    "ur": "اگر آپ یا گھر کے کسی فرد کو دورے پڑتے ہیں تو کلینک آئیں۔ بروقت تشخیص اور مناسب علاج سے مرگی کے اکثر مریض نارمل زندگی گزار سکتے ہیں۔",
+    "en": "If you or someone at home has seizures, come to the clinic. With timely diagnosis and the right treatment, most people with epilepsy live a normal life."
+  }
 }

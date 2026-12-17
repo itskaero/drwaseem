@@ -10,7 +10,8 @@ const emergency = j('content/emergency.json');
 
 const DRAWINGS = [...chapters.map((c) => c.art), 'heart-ecg', 'clinic'];
 const ICONS = new Set([
-  ...chapters.flatMap((c) => c.signs.map((s) => s.icon)),
+  ...chapters.flatMap((c) => [c.icon, ...c.signs.map((s) => s.icon)]),
+  'stethoscope',
   ...clinic.services.map((s) => s.icon),
   ...emergency.stroke.items.map((s) => s.icon),
 ]);

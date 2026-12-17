@@ -65,3 +65,42 @@ test('build is deterministic', () => {
   run();
   assert.equal(read('amraz/stroke.html'), a);
 });
+
+import { PROBLEM_SLUGS } from '../assets/js/problems.js';
+
+test('home page sections are in story order', () => {
+  run();
+  const h = read('index.html');
+  const ids = ['top', 'emergency-strip', 'when', 'amraz', 'clinic', 'book', 'visit', 'faq'];
+  const at = ids.map((id) => h.indexOf(`id="${id}"`));
+  at.forEach((v, i) => assert.ok(v > 0, `missing #${ids[i]}`));
+  assert.deepEqual([...at].sort((a, b) => a - b), at);
+});
+
+test('home links every chapter and hides the home-care lane', () => {
+  const h = read('index.html');
+  assert.equal((h.match(/href="\/amraz\/[a-z-]+\.html"/g) || []).length, 11);
+  assert.match(h, /<div[^>]*data-homecare[^>]*hidden/);
+  assert.match(h, /href="tel:\+923163368734"/);
+  assert.match(h, /wa\.me\/923163368734/);
+  assert.doesNotMatch(h, /<audio/);
+  assert.match(h, /<dialog id="emergency"/);
+  assert.doesNotMatch(h, /\{\{|<!--#include/);
+});
+
+test('home embeds the 12 bookable problems in order', () => {
+  const h = read('index.html');
+  const m = h.match(/<script type="application\/json" id="problems">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'problems json');
+  const items = JSON.parse(m[1]);
+  assert.deepEqual(items.map((x) => x.slug), PROBLEM_SLUGS);
+  for (const x of items) assert.ok(x.title.ur && x.title.en && x.icon);
+  assert.match(h, /<template id="problem-icons">/);
+  for (const x of items) assert.ok(h.includes(`data-icon="${x.icon}"`), x.icon);
+});
+
+test('settings-controlled booking lines ship hidden', () => {
+  const h = read('index.html');
+  assert.match(h, /id="booking-app"/);
+  assert.match(h, /<noscript>[\s\S]*wa\.me\/923163368734[\s\S]*<\/noscript>/);
+});

@@ -2,34 +2,95 @@
   "slug": "fever",
   "order": 10,
   "art": "fever",
+  "icon": "chills",
   "post": "FB_IMG_1797508884184.jpg",
-  "title": { "ur": "تیز بخار", "en": "High fever" },
-  "tagline": { "ur": "تیز بخار کو نظر انداز مت کریں", "en": "Don't ignore a high fever" },
+  "title": {
+    "ur": "تیز بخار",
+    "en": "High fever"
+  },
+  "tagline": {
+    "ur": "تیز بخار کو نظر انداز مت کریں",
+    "en": "Don't ignore a high fever"
+  },
   "notice": {
-    "character": { "ur": "بلال، 9 سال", "en": "Bilal, 9" },
-    "text": { "ur": "بلال کو دو دن سے تیز بخار تھا۔ ماں نے پڑوس سے مانگ کر اینٹی بائیوٹک کی گولی دے دی، مگر بخار نہ اترا اور سر درد بڑھتا گیا۔ تب وہ اسے ڈاکٹر کے پاس لے گئیں۔", "en": "Bilal had a high fever for two days. His mother gave him an antibiotic borrowed from a neighbour, but the fever didn't break and his headache got worse. Then she took him to the doctor." }
+    "character": {
+      "ur": "بلال، 9 سال",
+      "en": "Bilal, 9"
+    },
+    "text": {
+      "ur": "بلال کو دو دن سے تیز بخار تھا۔ ماں نے پڑوس سے مانگ کر اینٹی بائیوٹک کی گولی دے دی، مگر بخار نہ اترا اور سر درد بڑھتا گیا۔ تب وہ اسے ڈاکٹر کے پاس لے گئیں۔",
+      "en": "Bilal had a high fever for two days. His mother gave him an antibiotic borrowed from a neighbour, but the fever didn't break and his headache got worse. Then she took him to the doctor."
+    }
   },
   "signs": [
-    { "icon": "headache", "ur": "شدید سر درد", "en": "Severe headache" },
-    { "icon": "body-ache", "ur": "جسم میں درد", "en": "Body aches" },
-    { "icon": "tired", "ur": "شدید تھکاوٹ", "en": "Severe tiredness" },
-    { "icon": "chills", "ur": "لرزہ اور کپکپی", "en": "Chills and shivering" },
-    { "icon": "nausea", "ur": "متلی اور قے", "en": "Nausea and vomiting" },
-    { "icon": "heartbeat", "ur": "تیز دھڑکن", "en": "Fast heartbeat" }
+    {
+      "icon": "headache",
+      "ur": "شدید سر درد",
+      "en": "Severe headache"
+    },
+    {
+      "icon": "body-ache",
+      "ur": "جسم میں درد",
+      "en": "Body aches"
+    },
+    {
+      "icon": "tired",
+      "ur": "شدید تھکاوٹ",
+      "en": "Severe tiredness"
+    },
+    {
+      "icon": "chills",
+      "ur": "لرزہ اور کپکپی",
+      "en": "Chills and shivering"
+    },
+    {
+      "icon": "nausea",
+      "ur": "متلی اور قے",
+      "en": "Nausea and vomiting"
+    },
+    {
+      "icon": "heartbeat",
+      "ur": "تیز دھڑکن",
+      "en": "Fast heartbeat"
+    }
   ],
   "myth": {
-    "myth": { "ur": "بخار ہو تو خود ہی اینٹی بائیوٹک لے لیں", "en": "With a fever, just take an antibiotic yourself" },
-    "fact": { "ur": "تیز بخار میں خود ساختہ دوائیں یا اینٹی بائیوٹکس نہ لیں، اور فوری مستند معالج سے مشورہ لیں۔", "en": "Don't take self-prescribed medicines or antibiotics for a high fever; see a qualified doctor promptly." }
+    "myth": {
+      "ur": "بخار ہو تو خود ہی اینٹی بائیوٹک لے لیں",
+      "en": "With a fever, just take an antibiotic yourself"
+    },
+    "fact": {
+      "ur": "تیز بخار میں خود ساختہ دوائیں یا اینٹی بائیوٹکس نہ لیں، اور فوری مستند معالج سے مشورہ لیں۔",
+      "en": "Don't take self-prescribed medicines or antibiotics for a high fever; see a qualified doctor promptly."
+    }
   },
   "emergency": {
     "source": "post",
-    "intro": { "ur": "فوراً ایمرجنسی جائیں اگر بخار کے ساتھ یہ ہو:", "en": "Go to emergency at once if a fever comes with:" },
+    "intro": {
+      "ur": "فوراً ایمرجنسی جائیں اگر بخار کے ساتھ یہ ہو:",
+      "en": "Go to emergency at once if a fever comes with:"
+    },
     "items": [
-      { "ur": "غنودگی", "en": "Drowsiness" },
-      { "ur": "گردن کی اکڑن", "en": "A stiff neck" },
-      { "ur": "دورہ پڑنا", "en": "A seizure" },
-      { "ur": "سانس میں دشواری", "en": "Trouble breathing" }
+      {
+        "ur": "غنودگی",
+        "en": "Drowsiness"
+      },
+      {
+        "ur": "گردن کی اکڑن",
+        "en": "A stiff neck"
+      },
+      {
+        "ur": "دورہ پڑنا",
+        "en": "A seizure"
+      },
+      {
+        "ur": "سانس میں دشواری",
+        "en": "Trouble breathing"
+      }
     ]
   },
-  "clinic": { "ur": "بروقت تشخیص اور علاج سے پیچیدگیوں سے محفوظ رہیں۔ بخار کم نہ ہو تو جلد معائنہ کروائیں۔", "en": "Timely diagnosis and treatment keep you safe from complications. If the fever won't come down, get checked soon." }
+  "clinic": {
+    "ur": "بروقت تشخیص اور علاج سے پیچیدگیوں سے محفوظ رہیں۔ بخار کم نہ ہو تو جلد معائنہ کروائیں۔",
+    "en": "Timely diagnosis and treatment keep you safe from complications. If the fever won't come down, get checked soon."
+  }
 }

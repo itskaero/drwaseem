@@ -2,30 +2,82 @@
   "slug": "migraine",
   "order": 4,
   "art": "migraine",
+  "icon": "one-side-head",
   "post": "FB_IMG_1797508888149.jpg",
-  "title": { "ur": "آدھے سر کا درد (مائیگرین)", "en": "Migraine" },
-  "tagline": { "ur": "مائیگرین صرف ایک سر درد نہیں", "en": "Migraine is not just a headache" },
+  "title": {
+    "ur": "آدھے سر کا درد (مائیگرین)",
+    "en": "Migraine"
+  },
+  "tagline": {
+    "ur": "مائیگرین صرف ایک سر درد نہیں",
+    "en": "Migraine is not just a headache"
+  },
   "notice": {
-    "character": { "ur": "عائشہ، 32 سال", "en": "Ayesha, 32" },
-    "text": { "ur": "مہینے میں کئی بار عائشہ کے سر کے ایک طرف دھڑکتا ہوا درد اٹھتا۔ روشنی چبھتی، شور برا لگتا اور جی متلاتا۔ وہ اندھیرے کمرے میں لیٹ جاتی اور پورا دن ضائع ہو جاتا۔", "en": "Several times a month Ayesha got a throbbing pain on one side of her head. Light hurt, noise grated and she felt sick. She would lie in a dark room and lose the whole day." }
+    "character": {
+      "ur": "عائشہ، 32 سال",
+      "en": "Ayesha, 32"
+    },
+    "text": {
+      "ur": "مہینے میں کئی بار عائشہ کے سر کے ایک طرف دھڑکتا ہوا درد اٹھتا۔ روشنی چبھتی، شور برا لگتا اور جی متلاتا۔ وہ اندھیرے کمرے میں لیٹ جاتی اور پورا دن ضائع ہو جاتا۔",
+      "en": "Several times a month Ayesha got a throbbing pain on one side of her head. Light hurt, noise grated and she felt sick. She would lie in a dark room and lose the whole day."
+    }
   },
   "signs": [
-    { "icon": "one-side-head", "ur": "سر کے ایک طرف شدید، دھڑکتا درد", "en": "Severe throbbing pain on one side" },
-    { "icon": "light-sound", "ur": "روشنی اور شور سے بیزاری", "en": "Light and noise are hard to bear" },
-    { "icon": "nausea", "ur": "متلی یا الٹی", "en": "Nausea or vomiting" },
-    { "icon": "aura", "ur": "آنکھوں کے سامنے چمکدار لکیریں یا دھندلا پن", "en": "Bright lines or blurring before the eyes" },
-    { "icon": "sleep", "ur": "ذہنی تناؤ اور نیند کی کمی", "en": "Stress and lack of sleep" },
-    { "icon": "tired", "ur": "شدید تھکاوٹ، توجہ میں دشواری", "en": "Exhaustion, trouble concentrating" }
+    {
+      "icon": "one-side-head",
+      "ur": "سر کے ایک طرف شدید، دھڑکتا درد",
+      "en": "Severe throbbing pain on one side"
+    },
+    {
+      "icon": "light-sound",
+      "ur": "روشنی اور شور سے بیزاری",
+      "en": "Light and noise are hard to bear"
+    },
+    {
+      "icon": "nausea",
+      "ur": "متلی یا الٹی",
+      "en": "Nausea or vomiting"
+    },
+    {
+      "icon": "aura",
+      "ur": "آنکھوں کے سامنے چمکدار لکیریں یا دھندلا پن",
+      "en": "Bright lines or blurring before the eyes"
+    },
+    {
+      "icon": "sleep",
+      "ur": "ذہنی تناؤ اور نیند کی کمی",
+      "en": "Stress and lack of sleep"
+    },
+    {
+      "icon": "tired",
+      "ur": "شدید تھکاوٹ، توجہ میں دشواری",
+      "en": "Exhaustion, trouble concentrating"
+    }
   ],
   "myth": null,
   "emergency": {
     "source": "post",
-    "intro": { "ur": "ان صورتوں میں فوراً ایمرجنسی جائیں:", "en": "Go to emergency at once for:" },
+    "intro": {
+      "ur": "ان صورتوں میں فوراً ایمرجنسی جائیں:",
+      "en": "Go to emergency at once for:"
+    },
     "items": [
-      { "ur": "اچانک زندگی کا شدید ترین سر درد", "en": "A sudden, worst-ever headache" },
-      { "ur": "سر درد کے ساتھ بخار یا گردن کی اکڑن", "en": "Headache with fever or a stiff neck" },
-      { "ur": "سر درد کے ساتھ کمزوری یا بے ہوشی", "en": "Headache with weakness or fainting" }
+      {
+        "ur": "اچانک زندگی کا شدید ترین سر درد",
+        "en": "A sudden, worst-ever headache"
+      },
+      {
+        "ur": "سر درد کے ساتھ بخار یا گردن کی اکڑن",
+        "en": "Headache with fever or a stiff neck"
+      },
+      {
+        "ur": "سر درد کے ساتھ کمزوری یا بے ہوشی",
+        "en": "Headache with weakness or fainting"
+      }
     ]
   },
-  "clinic": { "ur": "مائیگرین کا بروقت اور صحیح علاج مستقل تکلیف سے نجات اور پُرسکون زندگی دے سکتا ہے۔ بار بار سر درد ہو تو کلینک آئیں۔", "en": "Timely, correct treatment of migraine can end constant pain and bring a calmer life. If headaches keep coming back, come to the clinic." }
+  "clinic": {
+    "ur": "مائیگرین کا بروقت اور صحیح علاج مستقل تکلیف سے نجات اور پُرسکون زندگی دے سکتا ہے۔ بار بار سر درد ہو تو کلینک آئیں۔",
+    "en": "Timely, correct treatment of migraine can end constant pain and bring a calmer life. If headaches keep coming back, come to the clinic."
+  }
 }

@@ -87,3 +87,104 @@ export function renderChapter(chapter, ctx) {
     body: renderChapterBody(chapter, { prev: ctx.prev, next: ctx.next, clinic: ctx.common.clinic }),
   });
 }
+
+const GENERAL = { slug: 'general', icon: 'stethoscope', title: { ur: 'عام معائنہ / کچھ اور', en: 'General check-up / something else' } };
+
+export function problemList(chapters) {
+  return [...chapters.map((c) => ({ slug: c.slug, icon: c.icon, title: c.title })), GENERAL];
+}
+
+const lane = (cls, title, items, action) =>
+  `<div class="lane ${cls}"><h3>${bi(title)}</h3><ul>${items.map((x) => `<li>${bi(x)}</li>`).join('')}</ul>${action}</div>`;
+
+export function renderHomeBody({ chapters, clinic, emergency, homeCare }) {
+  const problems = problemList(chapters);
+  const [waseem, fatima] = clinic.doctors;
+  const credLine = waseem.credentials.slice(0, 2);
+  const icons = [...new Set(problems.map((p) => p.icon))]
+    .map((n) => inlineIcon(n).replace('<svg ', `<svg data-icon="${n}" `))
+    .join('');
+  const doctorCard = (d, photo) => `<article class="card doctor">${photo
+    ? `<img src="/${photo}" alt="${esc(d.name.en)}" width="768" height="838" loading="lazy" decoding="async">`
+    : `<div class="avatar" aria-hidden="true">${inlineIcon('stethoscope')}</div>`}
+<div><h3>${bi(d.name)}</h3><p class="kicker">${bi(d.role)}</p><ul class="creds">${d.credentials.map((c) => `<li>${bi(c)}</li>`).join('')}</ul></div></article>`;
+
+  return `<section id="top" class="hero wrap">
+<div class="hero-text">
+<p class="kicker">${bi(clinic.taglines[0])}</p>
+<h1>${bi({ ur: 'شوگر، دماغ اور اعصاب کا علاج، اب جام پور میں', en: 'Diabetes, brain and nerve care, now in Jampur' })}</h1>
+<p class="lead">${bi(clinic.about)}</p>
+<p id="next-clinic" class="next-clinic" aria-live="polite"></p>
+<div class="actions"><a class="btn btn-primary" href="#book">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</a><a class="btn btn-ghost" href="tel:${esc(clinic.phone)}">${bi({ ur: 'فون کریں', en: 'Call' })} <span class="n">${esc(clinic.phoneDisplay)}</span></a></div>
+</div>
+<figure class="hero-doc"><img src="/assets/img/dr-waseem.webp" alt="${esc(waseem.name.en)}" width="600" height="1062" fetchpriority="high" decoding="async">
+<figcaption><b>${bi(waseem.name)}</b>${credLine.map((c) => `<small>${bi(c)}</small>`).join('')}</figcaption></figure>
+</section>
+
+<section id="emergency-strip" class="strip">
+<div class="wrap">
+<h2>${bi({ ur: 'فالج میں کلینک کا انتظار نہ کریں', en: 'Stroke can’t wait for the clinic' })}</h2>
+<p>${bi({ ur: 'فوراً ہسپتال جائیں، وقت نوٹ کریں۔', en: 'Go to hospital at once, and note the time.' })}</p>
+<ul class="fast">${emergency.stroke.items.map((x) => `<li>${inlineIcon(x.icon)}<span>${bi(x)}</span></li>`).join('')}</ul>
+<button type="button" class="btn btn-light" data-open-emergency>${bi({ ur: 'ایمرجنسی میں کیا کریں', en: 'What to do in an emergency' })}</button>
+</div>
+</section>
+
+<section id="when" class="wrap scene-wide rv">
+<h2>${bi({ ur: 'کب کہاں جائیں؟', en: 'Where should you go?' })}</h2>
+<div class="lanes">
+${lane('lane-red', { ur: 'ابھی ہسپتال جائیں', en: 'Go to hospital now' }, [
+    { ur: 'فالج کی کوئی بھی اچانک علامت', en: 'Any sudden sign of stroke' },
+    { ur: '5 منٹ سے لمبا دورہ', en: 'A seizure longer than 5 minutes' },
+    { ur: 'بے ہوشی', en: 'Unconsciousness' },
+    { ur: 'سینے میں شدید درد یا سانس کی شدید دشواری', en: 'Severe chest pain or severe breathlessness' },
+  ], `<button type="button" class="btn btn-red" data-open-emergency>${bi({ ur: 'ایمرجنسی میں کیا کریں', en: 'What to do' })}</button>`)}
+${lane('lane-teal', { ur: 'ہفتہ یا اتوار کلینک آئیں', en: 'Come to the clinic on Saturday or Sunday' }, [
+    { ur: 'شوگر، بلڈ پریشر اور وزن کی جانچ', en: 'Sugar, blood pressure and weight checks' },
+    { ur: 'بار بار سر درد یا دورے', en: 'Repeated headaches or seizures' },
+    { ur: 'کانپنا، یادداشت کی کمزوری', en: 'Trembling or memory problems' },
+    { ur: 'کمر، ٹانگ یا پٹھوں کا پرانا درد', en: 'Long-standing back, leg or muscle pain' },
+    { ur: 'پرانی کھانسی یا بخار جو نہ اترے', en: 'A cough or fever that won’t go away' },
+  ], `<a class="btn btn-teal" href="#book">${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</a>`)}
+<div data-homecare hidden>${lane('lane-green', homeCare.title, homeCare.items, '')}</div>
+</div>
+</section>
+
+<section id="amraz" class="wrap scene-wide rv">
+<h2>${bi({ ur: 'آپ کو کیا تکلیف ہے؟', en: 'What’s troubling you?' })}</h2>
+<p class="lead">${bi({ ur: 'تصویر پر ٹچ کریں اور اس بیماری کی کہانی پڑھیں۔', en: 'Tap a picture to read the story of that condition.' })}</p>
+<ul class="tiles">${chapters.map((c) => `<li><a href="/amraz/${c.slug}.html">${inlineIcon(c.icon)}<span>${bi(c.title)}</span></a></li>`).join('')}</ul>
+</section>
+
+<section id="clinic" class="wrap scene-wide rv">
+<h2>${bi({ ur: 'کلینک میں کیا ہوتا ہے', en: 'What the clinic does' })}</h2>
+<p class="lead">${bi({ ur: 'معائنے کے ساتھ کلینک پر یہ سہولیات بھی موجود ہیں۔', en: 'Along with the consultation, the clinic offers:' })}</p>
+<ul class="services">${clinic.services.map((s) => `<li class="card">${inlineIcon(s.icon)}<h3>${bi(s.title)}</h3><p>${bi(s.text)}</p></li>`).join('')}</ul>
+<div class="doctors">${doctorCard(waseem, 'assets/img/dr-waseem-suit.webp')}${doctorCard(fatima, null)}</div>
+</section>
+
+<section id="book" class="wrap scene-wide">
+<h2>${bi({ ur: 'وقت لیں', en: 'Book a visit' })}</h2>
+<p class="lead">${bi({ ur: 'دن، تکلیف اور نام چنیں۔ بس تین قدم۔', en: 'Pick a day, the problem and your name. Just three steps.' })}</p>
+<div id="booking-app" class="card booking" aria-live="polite"></div>
+<noscript><p class="card">${bi({ ur: 'وقت لینے کے لیے واٹس ایپ کریں یا فون کریں:', en: 'To book, WhatsApp or call:' })} <a href="https://wa.me/${esc(clinic.wa)}">WhatsApp</a> · <a href="tel:${esc(clinic.phone)}" class="n">${esc(clinic.phoneDisplay)}</a></p></noscript>
+<script type="application/json" id="problems">${JSON.stringify(problems).replace(/</g, '\\u003c')}</script>
+<template id="problem-icons">${icons}</template>
+</section>
+
+<section id="visit" class="wrap scene-wide rv">
+<h2>${bi({ ur: 'پتہ اور اوقات', en: 'Address and timings' })}</h2>
+<div class="visit">
+<div class="card"><h3>${bi({ ur: 'پتہ', en: 'Address' })}</h3><p>${bi(clinic.address)}</p>
+<div class="actions"><a class="btn btn-ghost" href="${esc(clinic.mapUrl)}" target="_blank" rel="noopener">${bi({ ur: 'نقشہ کھولیں', en: 'Open map' })}</a></div></div>
+<div class="card"><h3>${bi({ ur: 'اوقات', en: 'Timings' })}</h3><ul class="hours">${clinic.hours.map((h) => `<li data-weekday="${h.weekday}"><b>${bi(h.day)}</b><span>${bi(h.time)}</span></li>`).join('')}</ul></div>
+<div class="card"><h3>${bi({ ur: 'فون اور واٹس ایپ', en: 'Phone and WhatsApp' })}</h3><p class="n big-num">${esc(clinic.phoneDisplay)}</p>
+<div class="actions"><a class="btn btn-primary" href="tel:${esc(clinic.phone)}">${bi({ ur: 'فون کریں', en: 'Call' })}</a><a class="btn btn-teal" href="https://wa.me/${esc(clinic.wa)}">WhatsApp</a><button type="button" class="btn btn-ghost" data-copy="${esc(clinic.phoneDisplay)}">${bi({ ur: 'نمبر کاپی کریں', en: 'Copy number' })}</button></div></div>
+</div>
+</section>
+
+<section id="faq" class="wrap scene-wide rv">
+<h2>${bi({ ur: 'عام سوالات', en: 'Common questions' })}</h2>
+<div class="faq">${clinic.faq.map((q, i) => `<details${i ? '' : ' open'}><summary>${bi(q.q)}</summary><p>${bi(q.a)}</p></details>`).join('')}</div>
+</section>`;
+}

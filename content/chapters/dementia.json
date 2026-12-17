@@ -2,33 +2,91 @@
   "slug": "dementia",
   "order": 5,
   "art": "dementia",
+  "icon": "forget",
   "post": "FB_IMG_1797508873997.jpg",
-  "title": { "ur": "ڈیمنشیا (یادداشت کی کمزوری)", "en": "Dementia and memory loss" },
-  "tagline": { "ur": "یہ صرف بڑھتی عمر کا حصہ نہیں", "en": "It is not just part of growing old" },
+  "title": {
+    "ur": "ڈیمنشیا (یادداشت کی کمزوری)",
+    "en": "Dementia and memory loss"
+  },
+  "tagline": {
+    "ur": "یہ صرف بڑھتی عمر کا حصہ نہیں",
+    "en": "It is not just part of growing old"
+  },
   "notice": {
-    "character": { "ur": "حاجی صاحب، 74 سال", "en": "Haji sahib, 74" },
-    "text": { "ur": "حاجی صاحب ایک ہی بات بار بار پوچھنے لگے۔ ایک دن بازار سے واپسی کا راستہ بھول گئے۔ گھر والے سمجھے بڑھاپا ہے، مگر پوتے نے کہا: دادا ابو کا معائنہ کروائیں۔", "en": "Haji sahib began asking the same question again and again. One day he forgot the way home from the bazaar. The family thought it was old age, but his grandson said: let's get Dada Abu checked." }
+    "character": {
+      "ur": "حاجی صاحب، 74 سال",
+      "en": "Haji sahib, 74"
+    },
+    "text": {
+      "ur": "حاجی صاحب ایک ہی بات بار بار پوچھنے لگے۔ ایک دن بازار سے واپسی کا راستہ بھول گئے۔ گھر والے سمجھے بڑھاپا ہے، مگر پوتے نے کہا: دادا ابو کا معائنہ کروائیں۔",
+      "en": "Haji sahib began asking the same question again and again. One day he forgot the way home from the bazaar. The family thought it was old age, but his grandson said: let's get Dada Abu checked."
+    }
   },
   "signs": [
-    { "icon": "forget", "ur": "حالیہ باتیں بار بار بھول جانا", "en": "Forgetting recent things again and again" },
-    { "icon": "repeat", "ur": "ایک ہی سوال بار بار پوچھنا", "en": "Asking the same question repeatedly" },
-    { "icon": "lost", "ur": "جانے پہچانے راستوں میں بھٹک جانا", "en": "Getting lost in familiar places" },
-    { "icon": "money", "ur": "پیسے گننے یا روز کے کاموں میں دشواری", "en": "Trouble counting money or doing daily tasks" },
-    { "icon": "words", "ur": "صحیح لفظ ڈھونڈنے میں مشکل", "en": "Trouble finding the right word" },
-    { "icon": "mood", "ur": "مزاج یا شخصیت میں تبدیلی", "en": "Changes in mood or personality" }
+    {
+      "icon": "forget",
+      "ur": "حالیہ باتیں بار بار بھول جانا",
+      "en": "Forgetting recent things again and again"
+    },
+    {
+      "icon": "repeat",
+      "ur": "ایک ہی سوال بار بار پوچھنا",
+      "en": "Asking the same question repeatedly"
+    },
+    {
+      "icon": "lost",
+      "ur": "جانے پہچانے راستوں میں بھٹک جانا",
+      "en": "Getting lost in familiar places"
+    },
+    {
+      "icon": "money",
+      "ur": "پیسے گننے یا روز کے کاموں میں دشواری",
+      "en": "Trouble counting money or doing daily tasks"
+    },
+    {
+      "icon": "words",
+      "ur": "صحیح لفظ ڈھونڈنے میں مشکل",
+      "en": "Trouble finding the right word"
+    },
+    {
+      "icon": "mood",
+      "ur": "مزاج یا شخصیت میں تبدیلی",
+      "en": "Changes in mood or personality"
+    }
   ],
   "myth": {
-    "myth": { "ur": "ہر بھولنے کی بیماری ڈیمنشیا ہے", "en": "All forgetfulness is dementia" },
-    "fact": { "ur": "نہیں۔ نیند کی کمی، ڈپریشن، بعض دوائیں، وٹامن بی 12 کی کمی اور تھائیرائیڈ کے مسائل بھی یادداشت متاثر کرتے ہیں، اور ان میں سے کئی قابلِ علاج ہیں۔", "en": "No. Poor sleep, depression, some medicines, low vitamin B12 and thyroid problems can also affect memory, and many of these are treatable." }
+    "myth": {
+      "ur": "ہر بھولنے کی بیماری ڈیمنشیا ہے",
+      "en": "All forgetfulness is dementia"
+    },
+    "fact": {
+      "ur": "نہیں۔ نیند کی کمی، ڈپریشن، بعض دوائیں، وٹامن بی 12 کی کمی اور تھائیرائیڈ کے مسائل بھی یادداشت متاثر کرتے ہیں، اور ان میں سے کئی قابلِ علاج ہیں۔",
+      "en": "No. Poor sleep, depression, some medicines, low vitamin B12 and thyroid problems can also affect memory, and many of these are treatable."
+    }
   },
   "emergency": {
     "source": "post",
-    "intro": { "ur": "فوراً ایمرجنسی جائیں اگر:", "en": "Go to emergency at once if:" },
+    "intro": {
+      "ur": "فوراً ایمرجنسی جائیں اگر:",
+      "en": "Go to emergency at once if:"
+    },
     "items": [
-      { "ur": "الجھن اچانک شروع ہو", "en": "Confusion starts suddenly" },
-      { "ur": "بولنے میں اچانک دشواری ہو", "en": "Speech suddenly becomes difficult" },
-      { "ur": "چہرہ ٹیڑھا ہو یا جسم کے ایک طرف کمزوری ہو", "en": "The face droops or one side of the body is weak" }
+      {
+        "ur": "الجھن اچانک شروع ہو",
+        "en": "Confusion starts suddenly"
+      },
+      {
+        "ur": "بولنے میں اچانک دشواری ہو",
+        "en": "Speech suddenly becomes difficult"
+      },
+      {
+        "ur": "چہرہ ٹیڑھا ہو یا جسم کے ایک طرف کمزوری ہو",
+        "en": "The face droops or one side of the body is weak"
+      }
     ]
   },
-  "clinic": { "ur": "اگر یادداشت یا سوچنے کی صلاحیت مسلسل کم ہو رہی ہو، روزمرہ کام متاثر ہوں، یا گھر والے واضح تبدیلی محسوس کریں تو کلینک آئیں۔ درست تشخیص ضروری ہے۔", "en": "Come to the clinic if memory or thinking keeps getting worse, daily tasks are affected, or the family notices a clear change. A correct diagnosis matters." }
+  "clinic": {
+    "ur": "اگر یادداشت یا سوچنے کی صلاحیت مسلسل کم ہو رہی ہو، روزمرہ کام متاثر ہوں، یا گھر والے واضح تبدیلی محسوس کریں تو کلینک آئیں۔ درست تشخیص ضروری ہے۔",
+    "en": "Come to the clinic if memory or thinking keeps getting worse, daily tasks are affected, or the family notices a clear change. A correct diagnosis matters."
+  }
 }
