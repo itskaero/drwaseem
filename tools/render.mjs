@@ -180,7 +180,7 @@ ${lane('lane-teal', { ur: 'ہفتہ یا اتوار کلینک آئیں', en: 'C
 <section id="amraz" class="wrap scene-wide rv">
 <h2>${bi({ ur: 'آپ کو کیا تکلیف ہے؟', en: 'What’s troubling you?' })}</h2>
 <p class="lead">${bi({ ur: 'تصویر پر ٹچ کریں اور اس بیماری کی کہانی پڑھیں۔', en: 'Tap a picture to read the story of that condition.' })}</p>
-<ul class="tiles">${chapters.map((c, i) => `<li><a href="/amraz/${c.slug}.html"><span class="tile-n n">${String(i + 1).padStart(2, '0')}</span>${inlineArt(c.art)}<span class="tile-t">${bi(c.title)}</span><span class="tile-s">${bi(c.tagline)}</span></a></li>`).join('')}</ul>
+<ul class="tiles">${chapters.map((c, i) => `<li><a href="/amraz/${c.slug}.html"><span class="tile-n n">${String(i + 1).padStart(2, '0')}</span><img class="drawing" src="/assets/art/${c.art}.svg" alt="" width="320" height="240" loading="lazy" decoding="async"><span class="tile-t">${bi(c.title)}</span><span class="tile-s">${bi(c.tagline)}</span></a></li>`).join('')}</ul>
 </section>
 
 <section id="clinic" class="wrap scene-wide rv">

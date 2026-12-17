@@ -248,7 +248,7 @@ html.en .pager b { font-weight: 600; }
 .glass-k { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--soft); }
 .live { display: inline-flex; align-items: center; gap: 6px; }
 .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-.hero-visit .next-clinic { margin: 4px 0 10px; font-size: 20px; line-height: 1.8; color: var(--navy); }
+.hero-visit .next-clinic { margin: 4px 0 10px; font-size: 20px; line-height: 1.8; color: var(--navy); min-height: 3.6em; }
 html.en .hero-visit .next-clinic { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .next-clinic.open { color: var(--green) !important; }
 .pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 4px 16px 4px 5px; border-radius: 99px; background: #eaf4fa; text-decoration: none; font-size: 19px; }
@@ -268,6 +268,13 @@ html.en .hero-text .lead { font-size: 16px; }
 .rail a { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .82); border: 1px solid #fff; box-shadow: 0 10px 20px -12px rgba(20, 50, 90, .6); transition: transform .3s var(--e), box-shadow .3s var(--e); }
 .rail .ic { width: 70%; height: 70%; }
 @media (hover: hover) { .rail a:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--teal), 0 12px 22px -12px rgba(20, 50, 90, .6); } }
+/* English is left-to-right, but the doctor's face sits left of centre in the photo:
+   on phones keep the photo on the left and the cards on the right in both languages. */
+@media (max-width: 899px) {
+  html.en .hero-photo { inset-inline-end: auto; left: -14px; }
+  html.en .hero-visit, html.en .hero-name { justify-self: end; }
+  .hero-visit { width: min(270px, 66%); }
+}
 @media (min-width: 900px) {
   .hero-card { grid-template-columns: 1.05fr .95fr; align-content: center; padding: 44px; min-height: 660px; }
   .hero-text, .hero-rail { grid-column: 1; }
@@ -281,7 +288,7 @@ html.en .hero-text .lead { font-size: 16px; }
 .strip p { font-size: 22px; }
 .strip .fast { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
 @media (min-width: 760px) { .strip .fast { grid-template-columns: repeat(6, 1fr); } }
-.strip .fast li { background: rgba(255, 255, 255, .12); border-radius: 16px; padding: 10px; display: grid; justify-items: center; text-align: center; gap: 4px; }
+.strip .fast li { background: rgba(80, 0, 0, .16); border-radius: 16px; padding: 10px; display: grid; justify-items: center; text-align: center; gap: 4px; }
 .strip .ic { color: #fff; width: 56px; height: 56px; }
 .strip .ic g { stroke: #ffd6d6; }
 .btn-light { background: #fff; color: var(--red-ink); }

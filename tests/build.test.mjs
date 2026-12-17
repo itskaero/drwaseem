@@ -99,7 +99,8 @@ test('home links every chapter and hides the home-care lane', () => {
   const rail = h.slice(h.indexOf('class="rail"'), h.indexOf('id="emergency-strip"'));
   assert.equal((rail.match(/<a /g) || []).length, 11, 'hero rail has 11 problem buttons');
   const tiles = h.slice(h.indexOf('class="tiles"'), h.indexOf('id="clinic"'));
-  assert.equal((tiles.match(/<svg class="drawing"/g) || []).length, 11, 'each tile shows its drawing');
+  const imgs = tiles.match(/<img class="drawing" src="\/assets\/art\/[a-z-]+\.svg"[^>]*loading="lazy"/g) || [];
+  assert.equal(imgs.length, 11, 'each tile shows its drawing as a lazy image (keeps the home DOM small)');
   assert.match(h, /<div[^>]*data-homecare[^>]*hidden/);
   assert.match(h, /href="tel:\+923163368734"/);
   assert.match(h, /wa\.me\/923163368734/);
